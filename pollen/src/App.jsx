@@ -66,7 +66,7 @@ const NEZ = [
   ["Fond", "Ce qui reste après avoir avalé, et décide si l'on reprend une bouchée."],
 ];
 
-const CODES_NEZ = ["BRUT", "FICHE", "CONTRE"];
+const CODES_NEZ = ["BRUT", "FICHE", "CONTRE", "Harmonique", "Température"];
 
 const NAV = [
   ["manifeste", "Manifeste"],
@@ -407,7 +407,8 @@ function Consulter() {
     }
   };
 
-  const prefixe = (cmd) => setTexte((t) => (t.match(/^\w+\s*:/) ? t.replace(/^\w+\s*:\s*/, `${cmd} : `) : `${cmd} : ${t}`));
+  const prefixe = (cmd) =>
+    setTexte((t) => (/^\p{L}+\s*:/u.test(t) ? t.replace(/^\p{L}+\s*:\s*/u, `${cmd} : `) : `${cmd} : ${t}`));
 
   return (
     <section id="consulter" className="section section-dark consulter">
