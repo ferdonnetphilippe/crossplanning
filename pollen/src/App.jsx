@@ -19,6 +19,7 @@ const COMMANDES = [
   ["Vite", "En plein service. Trois questions, puis le verdict. Rien d'autre.", "GO · NO-GO · PROTOTYPE"],
   ["Accord", "Deux ingrédients. Ce que la table FlavorDB dit, puis l'essai qui tranche.", "GO · PROTOTYPE"],
   ["Carnet", "Tes notes en vrac, remises au format du Carnet. Rien d'ajouté.", "—"],
+  ["Diptyque", "Le même plat, deux fois : la version traditionnelle et son dressage d'origine, puis la version contemporaine et son design.", "PROTOTYPE"],
 ];
 
 const PEINTRES = [
@@ -426,7 +427,7 @@ function Consulter() {
           {fil.length === 0 && (
             <p className="chat-vide">
               Commence par une commande&nbsp;: <em>Idée</em>, <em>Recette</em>, <em>Goûté</em>,
-              <em> Crée</em>, <em>Vite</em>, <em>Accord</em> ou <em>Carnet</em>.
+              <em> Crée</em>, <em>Vite</em>, <em>Accord</em>, <em>Carnet</em> ou <em>Diptyque</em>.
             </p>
           )}
           {fil.map((m, i) => (
