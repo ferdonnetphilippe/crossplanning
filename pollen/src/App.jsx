@@ -41,18 +41,36 @@ const COULEURS = [
 ];
 
 const LIVRE = [
-  ["Poulet basquaise façon Nippa", "Plat", "Novembre 2026"],
-  ["Pleurotes en chawarma, iceberg et verre de poivron", "Rolls", "Novembre 2026"],
-  ["Fricassée, vin jaune et morilles", "Plat", "Novembre 2026"],
-  ["Crème de potimarron rôti, sauge et noisette", "Soupe", "Novembre 2026"],
-  ["Kefta à la braise, aubergine brûlée", "Plat", "Novembre 2026"],
-  ["Falafel écrasé, toum rouge, navets roses", "Mezze", "Novembre 2026"],
-  ["Betterave en deux états, carotte au cumin, noix", "Mezze", "Novembre 2026"],
-  ["Méchouia dans la feuille", "Rolls", "Novembre 2026"],
+  ["Poulet basquaise façon Nippa", "Plat"],
+  ["Pleurotes en chawarma, iceberg et verre de poivron", "Rolls"],
+  ["Fricassée, vin jaune et morilles", "Plat"],
+  ["Crème de potimarron rôti, sauge et noisette", "Soupe"],
+  ["Kefta à la braise, aubergine brûlée", "Plat"],
+  ["Falafel écrasé, toum rouge, navets roses", "Mezze"],
+  ["Betterave en deux états, carotte au cumin, noix", "Mezze"],
+  ["Méchouia dans la feuille", "Rolls"],
 ];
+
+const METHODE = [
+  ["Le verbe", "Changer le verbe avant de changer la garniture.", "Rôtir · brûler · sécher · fermenter · confire · fumer · infuser · réduire · monter · glacer"],
+  ["Le saut au plafond", "Un geste dont le bénéfice dépasse de loin son coût.", "Réel, reproductible, transmissible en quelques secondes. Sinon, c'est un caprice."],
+  ["Rien ne se perd", "Peau, épluchure, jus, eau de cuisson, parure.", "Seulement si la transformation crée du goût. Le zéro déchet n'excuse rien."],
+  ["La femme qui t'a nourri", "Reconnaîtrait-elle quelque chose dans ce plat ?", "Pas une imitation. Une filiation : un geste, une odeur, une manière de donner."],
+  ["La règle de l'arrêt", "Une amélioration qui n'améliore rien est une dégradation.", "Bon, lisible, désirable, exécutable : on n'ajoute plus."],
+  ["Le mot interdit", "« Intéressant » n'est pas un diagnostic.", "Dire : trop acide, sage, sec, confus, généreux, profond, juste."],
+];
+
+const NEZ = [
+  ["Tête", "Ce qui monte au nez à l'ouverture. Volatil, fugace."],
+  ["Cœur", "Ce qui tient en bouche. La chair de l'accord."],
+  ["Fond", "Ce qui reste après avoir avalé, et décide si l'on reprend une bouchée."],
+];
+
+const CODES_NEZ = ["BRUT", "FICHE", "CONTRE"];
 
 const NAV = [
   ["manifeste", "Manifeste"],
+  ["methode", "La méthode"],
   ["conseil", "Le conseil"],
   ["couleurs", "Couleurs"],
   ["livre", "Le livre"],
@@ -181,6 +199,45 @@ function Manifeste() {
   );
 }
 
+function Methode() {
+  return (
+    <section id="methode" className="section section-cream">
+      <Reveal className="section-head">
+        <p className="eyebrow">Ce que DÉMÉTER demande à chaque plat</p>
+        <h2>La méthode</h2>
+        <p className="lead">
+          Pose la matière sur la table. Trouve son territoire, son héros, son verbe.
+          Trouve ce qui peut être supprimé. Goûte, corrige, puis arrête-toi.
+        </p>
+      </Reveal>
+      <div className="methode">
+        {METHODE.map(([titre, phrase, detail]) => (
+          <Reveal key={titre} className="methode-item">
+            <h3>{titre}</h3>
+            <p className="methode-phrase">{phrase}</p>
+            <p className="methode-detail">{detail}</p>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="nez">
+        <p className="eyebrow">LE NEZ · l'ordre d'un accord</p>
+        <div className="nez-row">
+          {NEZ.map(([mot, desc]) => (
+            <div key={mot} className="nez-temps">
+              <span className="nez-mot">{mot}</span>
+              <span className="nez-desc">{desc}</span>
+            </div>
+          ))}
+        </div>
+        <p className="nez-note">
+          La chimie explique après le nez ; elle ne plaide jamais contre lui. Sur papier,
+          un accord reste « à vérifier en bouche ».
+        </p>
+      </Reveal>
+    </section>
+  );
+}
+
 function Conseil() {
   return (
     <section id="conseil" className="section section-dark">
@@ -249,13 +306,16 @@ function Livre() {
       <Reveal className="section-head">
         <p className="eyebrow">Le livre de recettes</p>
         <h2>Derniers plats</h2>
+        <p className="lead">
+          Une recette qui n'a pas été goûtée, corrigée et refaite reste un prototype.
+          Jamais « recette définitive ».
+        </p>
       </Reveal>
       <ul className="livre">
-        {LIVRE.map(([titre, registre, date]) => (
+        {LIVRE.map(([titre, registre]) => (
           <Reveal as="li" key={titre}>
             <span className="livre-titre">{titre}</span>
             <span className="livre-meta">{registre}</span>
-            <span className="livre-meta">{date}</span>
           </Reveal>
         ))}
       </ul>
@@ -389,6 +449,12 @@ function Consulter() {
               {nom}
             </button>
           ))}
+          <span className="chips-sep" aria-hidden="true" />
+          {CODES_NEZ.map((code) => (
+            <button key={code} type="button" className="chip-nez" onClick={() => prefixe(code)}>
+              {code}
+            </button>
+          ))}
         </div>
 
         {image && (
@@ -436,6 +502,7 @@ function Footer() {
     <footer className="footer">
       <span className="brand">Pollen</span>
       <p>La Méditerranée n'est pas une géographie. C'est une façon d'être à table.</p>
+      <p className="footer-sceau">L'âme entre par les fissures.</p>
       <p className="muted">Le Mans · DÉMÉTER · LE NEZ</p>
     </footer>
   );
@@ -448,6 +515,7 @@ export default function App() {
       <main>
         <Hero />
         <Manifeste />
+        <Methode />
         <Conseil />
         <Couleurs />
         <Livre />
