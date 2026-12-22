@@ -4,7 +4,7 @@ Application de cuisine gratuite : vingt cerveaux de cuisiniers imaginaires propo
 
 - `data.js` : 263 ingrédients, 20 cerveaux, 60 intuitions, 340 classiques à revisiter, 32 familles de plats (tarte, gratin, curry…) à combiner avec tout ingrédient, 31 bases culinaires.
 - `engine.js` : lecture de la demande, propositions, votes, apprentissage, sommeil, rêve.
-- `cuisson.js` : transforme un plat en doses et en gestes.
+- `cuisson.js` : doses et modes de cuisson. `fiche.js` : la fiche technique (denrées par élément, matériel, phases, contrôles). `gestes.js` : 59 gestes techniques expliqués, reconnus dans les étapes. Textes originaux.
 - `app.js`, `index.html` : l'écran. `sw.js`, `manifest.webmanifest` : installation et mode hors ligne.
 - `essais.mjs` : `node cerveau/essais.mjs` (ou `plats` et `palais` séparément, à lancer en parallèle).
 

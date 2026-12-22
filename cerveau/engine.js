@@ -197,7 +197,8 @@
       const h = p.heros, T = root.CUISSON;
       p.nom = h.nom[0].toUpperCase() + h.nom.slice(1) + ' ' + T.titre[p.tech] + ', ' + p.partenaires.map(i => i.nom).join(', ');
       const l = [h, ...p.partenaires];
-      p.allergenes = Object.keys(ALLERGENES).filter(k => l.some(i => i.fl.includes(k))).map(k => ALLERGENES[k]);
+      p.recette = root.FICHE.fiche(p);
+      p.allergenes = Object.keys(ALLERGENES).filter(k => p.recette.codes.includes(k) || l.some(i => i.fl.includes(k))).map(k => ALLERGENES[k]);
       const b = p.partenaires.map(i => ({ i, s: pont(h, i), f: communes(h, i) })).sort((x, y) => y.s - x.s);
       p.pont = b[0] && b[0].f.length ? b[0] : null; p.contraste = b[b.length - 1];
       const v = [...p.votes].sort((x, y) => y.note - x.note); p.pour = v.find(x => x.c !== p.cerveau); p.contre = v[v.length - 1];
@@ -211,7 +212,7 @@
         'Ce n\'est pas la saison de tout ce qu\'il y a dans cette assiette.',
         x ? `Moi, à la place de « ${p.roles[x].nom} », j'aurais mis « ${sien[x].nom} ».` : 'Je n\'ai rien contre. Goûtez, puis on en reparle.'][k];
       p.essai = p.pont ? `Une bouchée ${de(h.nom)} avec ${p.pont.i.nom}, sans rien d'autre. Si vous en reprenez, le plat tient.` : `Une bouchée ${de(h.nom)} seule, puis avec tout. La seconde doit donner plus faim que la première.`;
-      p.recette = T.recette(p); return p;
+      return p;
     }
 
     // Goûter : 1 délicieux, 0.5 correct, 0 raté. C'est ici que le cerveau change.
@@ -274,6 +275,7 @@
       const i = { nom, alias: [nom], cat, roles: R, ar, go, cer: CERVEAUX.map(c => c.id).join(''), sai: '1234', fl: (({ poisson: 'vF', boeuf: 'v' })[cat] || '') + [...String(al || '')].filter(k => k in ALLERGENES).join(''), appris: true };
       this.m.appris.push(i); return i;
     }
+    static norm(s) { return norm(s); }
     static charger(txt) {
       const m = JSON.parse(txt), num = (x, a, b) => typeof x === 'number' && x >= a && x <= b, ids = CERVEAUX.map(c => c.id), n = neuf();
       if (!m || m.v !== 1) throw new Error('format');

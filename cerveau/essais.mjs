@@ -2,7 +2,7 @@
 // node cerveau/essais.mjs plats      les plats et les régimes seulement
 // node cerveau/essais.mjs palais     l'apprentissage seulement
 import assert from 'node:assert/strict';
-await import('./data.js'); await import('./cuisson.js'); await import('./engine.js');
+await import('./data.js'); await import('./cuisson.js'); await import('./gestes.js'); await import('./fiche.js'); await import('./engine.js');
 const partie = process.argv[2] || 'tout';
 const { INGREDIENTS, CERVEAUX, FAMILLES, GOUTS } = SAVOIR, CATS = new Set(INGREDIENTS.map(i => i.cat));
 assert.equal(CERVEAUX.length, 20);
@@ -27,14 +27,27 @@ assert.equal(T.lire('steak au poivre de Sichuan').classique.nom, 'steak au poivr
 assert.deepEqual(nom('blanquette de veau revue'), []); assert.equal(T.reflechir('mafé de crevettes', { graine: 1 }).plats[0].heros.nom, 'crevette');
 assert.deepEqual(T.lire('agneau et salsifis').inconnus, ['salsifis']);
 if (partie !== 'palais') {
+// Fiche technique : complète, à l'échelle, et rien d'interdit n'y rentre par les denrées ajoutées
+const vusG = new Set();
+function fiches(p, r) {
+  const f = p.recette; assert(f.phases.length >= 4 && f.denrees.length >= 2, p.nom); f.gestes.forEach(g => vusG.add(g.nom));
+  for (const x of f.phases) { assert(x.etapes.length && x.controle && x.titre, p.nom); for (const e of x.etapes) assert(/^[A-ZÉÀŒ].*[.)]$/.test(e), p.nom + ' : ' + e); }
+  { const u = f.phases.findIndex(x => x.etapes.some(e => /et la sauce|ajouter la sauce|(Porter|Réduire) la sauce/.test(e))), s = f.phases.findIndex(x => /^Réaliser la sauce/.test(x.titre)); if (u >= 0) assert(s >= 0 && s < u, 'sauce utilisée avant d\'être faite : ' + p.nom); }
+  const txt = JSON.stringify(f.phases), K = p.roles.K; if (K?.cat === 'legsec') assert(/ébullition/.test(txt), 'croquant jamais cuit : ' + p.nom);
+  if (p.o.dessert && p.tech !== 'four' && p.roles.G?.cat === 'pate') assert(/Garnir (la|le|les)/.test(txt), 'pâte jamais garnie : ' + p.nom);
+  for (const [, l] of f.denrees) assert.equal(new Set(l.map(x => x[0])).size + (l.filter((x, n) => l.findIndex(y => y[0] === x[0]) < n && /huile|eau|sel|oignon|bouquet/.test(x[0])).length), l.length, 'denrée en double : ' + p.nom + JSON.stringify(l));
+  for (const n of [1, 4, 8]) for (const [, l] of f.denrees) for (const [a, q] of l) assert(/^([\d,]+ ?[¼½¾]?|[¼½¾]) \S/.test(FICHE.qte(q, n)), p.nom + ' : ' + a + ' ' + q);
+  const I = { 'végan': /[DEFCM]/, 'sans œuf': /E/, 'sans lait': /D/, 'sans fruits à coque': /N/, 'sans arachide': /P/, 'sans sésame': /Z/, 'sans gluten': /G/ }; if (I[r]) assert(!I[r].test(f.codes), r + ' ' + p.nom + ' ' + f.codes);
+}
 // Classiques : reconnus par leur nom, âme conservée, régimes respectés, rang exact
 let trois = 0;
 for (const [n, cl] of SAVOIR.CLASSIQUES.entries()) {
   for (const a of [...cl.h, ...cl.ame]) assert(T.trouve(a), cl.nom + ' : ' + a); assert(CERVEAUX.some(c => c.id === cl.c));
   for (const a of cl.alias) assert.equal(T.lire(a + ' revue').classique, cl, a);
   const q = T.reflechir(cl.nom + ' revue', { graine: n, saison: n % 4 + 1, exigeant: n % 9 === 0, tours: n % 9 ? 1 : undefined }); assert(q.plats.length, cl.nom); for (const p of q.plats) assert(p.rang >= 0 && p.rang < 1, 'rang ' + cl.nom); trois += q.plats.length === 3; assert.deepEqual(q.lu.inconnus, [], cl.nom);
-  for (const p of q.plats) { const l = [p.heros, ...p.partenaires].map(i => i.nom); for (const a of cl.ame) assert(l.includes(a), cl.nom + ' perd ' + a); if (q.o.exigeant && !q.faute) assert(p.rang >= .9); assert(!/undefined|NaN/.test(JSON.stringify([p.recette, p.classique, p.nom]))); }
+  for (const p of q.plats) { const l = [p.heros, ...p.partenaires].map(i => i.nom); for (const a of cl.ame) assert(l.includes(a), cl.nom + ' perd ' + a); if (q.o.exigeant && !q.faute) assert(p.rang >= .9); assert(!/undefined|NaN/.test(JSON.stringify([p.recette, p.classique, p.nom]))); fiches(p); }
   const v = T.reflechir(cl.nom, { graine: n, regimes: ['végan'], saison: 3, tours: 1 }); assert(v.plats.length, 'végan ' + cl.nom);
+  for (const p of v.plats) fiches(p, 'végan');
   for (const p of v.plats) for (const i of [p.heros, ...p.partenaires]) assert(!/[vwDE]/.test(i.fl), 'végan ' + cl.nom + ' ' + i.nom);
 }
 console.log(trois + ' classiques sur', SAVOIR.CLASSIQUES.length, 'reçoivent trois versions'); assert(trois > SAVOIR.CLASSIQUES.length * .9);
@@ -56,8 +69,10 @@ for (const r of [null, ...Object.keys(R)]) for (const h of INGREDIENTS.filter(i 
   const q = T.reflechir([h], { regimes: r ? [r] : [], audace, saison: 2, graine: ++n, tours: 1 });
   assert(q.plats.length, 'aucun plat ' + h.nom + r); for (const p of q.plats) assert(p.rang >= 0 && p.rang < 1);
   for (const p of q.plats) { if (r) for (const i of [p.heros, ...p.partenaires]) assert(!R[r].test(i.fl), r + ' ' + i.nom); assert(!/undefined|NaN/.test(JSON.stringify(p.recette) + p.nom + p.essai + p.objection), p.nom);
+    fiches(p, r);
     assert(p.tech !== 'cru' || p.heros.fl.includes('r'), 'cru interdit ' + p.nom); }
 }
+console.log(vusG.size, 'gestes utilisés sur', GESTES.length, '| jamais cités :', GESTES.filter(g => !vusG.has(g.nom)).map(g => g.nom).join(', ') || 'aucun');
 console.log(INGREDIENTS.length, 'ingrédients,', n, 'demandes : plats conformes');
 }
 if (partie !== 'plats') {

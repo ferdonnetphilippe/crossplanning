@@ -52,14 +52,34 @@
     const inc = der.lu.inconnus.length > 0; $('ens').hidden = !inc;
     if (inc) { $('ent').textContent = `Je ne connais pas encore « ${s.q.trim()} »`; $('enn').value = s.q.trim(); $('eni').value = der.lu.trouves.map(i => i.nom).join(', '); $('ene').textContent = ''; }
   }
+  let couverts = +lis(CLE + '.couverts') || 4; const ouvertes = new Set([0]);
+  // Une étape, avec ses gestes techniques à toucher
+  const gestes = t => { let out = '', fin = 0; for (const [a, b, g] of reperer(t)) { out += esc(t.slice(fin, a)) + `<button type="button" class="ge" data-g="${g.n}" aria-haspopup="dialog">${esc(t.slice(a, b))}</button>`; fin = b; } return out + esc(t.slice(fin)); };
+  const expliqueGeste = g => `<p>${esc(g.but)}</p><ol class="pas">${g.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p><b>C'est réussi quand.</b> ${esc(g.ok)}</p><p><b>À éviter.</b> ${esc(g.non)}</p>`;
+  function fiche(p) {
+    const f = p.recette;
+    return `<div class="corps"><div class="pile"><div class="rang"><h3>Denrées</h3><span class="rang couv"><button type="button" data-cv="-1" aria-label="Un couvert de moins"${couverts < 2 ? ' disabled' : ''}>−</button><b>${couverts} couvert${couverts > 1 ? 's' : ''}</b><button type="button" data-cv="1" aria-label="Un couvert de plus"${couverts > 49 ? ' disabled' : ''}>+</button></span></div>
+${f.denrees.map(([t, l]) => `<table><caption>${esc(t)}</caption><tbody>${l.map(([a, q]) => `<tr><th scope="row">${esc(maj(a))}</th><td>${esc(FICHE.qte(q, couverts))}</td></tr>`).join('')}</tbody></table>`).join('')}
+<p class="doux">${p.allergenes.length ? 'Allergènes repérés : ' + p.allergenes.join(', ') + '.' : 'Aucun allergène majeur repéré.'}</p><h3>Matériel</h3><p>${esc(maj(f.materiel.join(', ')))}.</p></div>
+<div class="pile"><h3>Progression</h3><p class="doux">Touchez un geste souligné pour voir comment le faire.</p><ol class="phases">${f.phases.map(x => `<li><h4>${esc(x.titre)}${x.duree ? ` <span class="doux">${x.duree}</span>` : ''}</h4><ul>${x.etapes.map(e => `<li>${gestes(e)}</li>`).join('')}</ul><p class="ctrl"><b>Contrôle.</b> ${esc(x.controle)}</p></li>`).join('')}</ol>
+<h3>Gestes de cette fiche</h3><div class="rang">${f.gestes.map(g => `<button type="button" data-g="${g.n}" aria-haspopup="dialog">${esc(g.nom)}</button>`).join('')}</div></div></div>`;
+  }
   function plats() {
     $('plats').innerHTML = der.plats.map((p, n) => `<article class="plat" data-n="${n}"><header><p class="doux">${esc(p.cerveau.nom)}, ${esc(p.cerveau.ecole)} · bat ${Math.min(99, Math.floor(p.rang * 100))} % des idées comparées</p><h2>${p.classique ? esc(maj(p.classique.nom)) + ', version ' + esc(p.cerveau.nom) : esc(p.nom)}</h2>${p.classique ? `<p>${esc(p.nom)}</p>` : ''}</header>
-<div class="pile"><h3>Par personne</h3><ul class="ing">${p.recette.ing.map(([a, b]) => `<li><span>${esc(maj(a))}</span><b>${esc(b)}</b></li>`).join('')}</ul><p class="doux">${p.allergenes.length ? 'Allergènes repérés : ' + p.allergenes.join(', ') + '.' : 'Aucun allergène majeur repéré.'}</p></div>
-<div class="pile"><h3>Les gestes</h3><ol class="et">${p.recette.etapes.map(([a, b]) => `<li><b>${a}</b><span>${esc(maj(b))}</span></li>`).join('')}</ol>
-<div class="dit">${p.classique ? `<p><b>On garde.</b> ${esc(p.classique.garde)}</p><p><b>On change.</b> ${esc(maj(p.classique.change.join(' ; ')))}.</p>` : ''}${p.idee ? `<p><b>L'intuition.</b> ${esc(p.idee)}</p>` : ''}<p><b>Le lien.</b> ${p.pont ? `${esc(maj(p.heros.nom))} et ${esc(p.pont.i.nom)} se rejoignent sur ${p.pont.f.map(f => FAMILLES[f]).join(', ')}.` : 'Aucun parfum commun connu : tout repose sur le contraste.'}</p><p><b>${esc(p.contre.c.nom)} n'est pas convaincu.</b> ${esc(p.objection)}</p><p><b>À tester d'abord.</b> ${esc(p.essai)}</p></div></div>
+<div class="dit">${p.classique ? `<p><b>On garde.</b> ${esc(p.classique.garde)}</p><p><b>On change.</b> ${esc(maj(p.classique.change.join(' ; ')))}.</p>` : ''}${p.idee ? `<p><b>L'intuition.</b> ${esc(p.idee)}</p>` : ''}<p><b>Le lien.</b> ${p.pont ? `${esc(maj(p.heros.nom))} et ${esc(p.pont.i.nom)} se rejoignent sur ${p.pont.f.map(f => FAMILLES[f]).join(', ')}.` : 'Aucun parfum commun connu : tout repose sur le contraste.'}</p><p><b>${esc(p.contre.c.nom)} n'est pas convaincu.</b> ${esc(p.objection)}</p><p><b>À tester d'abord.</b> ${esc(p.essai)}</p></div>
+<details class="fiche" ${ouvertes.has(n) ? 'open' : ''}><summary>Fiche technique · préparation ${p.recette.preparation}, cuisson ${p.recette.cuisson}${p.recette.froid ? ', froid ' + p.recette.froid : ''}</summary>${fiche(p)}</details>
 <div class="vote">${p.goute != null ? `<p role="status"><b>C'est retenu.</b> ${esc(p.goute)}</p>` : `<label class="b">Vous l'avez goûté ? Un mot si vous voulez<input id="mot${n}" maxlength="200" placeholder="trop doux, il manquait du croquant"></label><div class="rang"><button data-y="1" class="fort">Délicieux</button><button data-y="0.5">Correct</button><button data-y="0">Raté</button></div>`}</div></article>`).join('');
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]'); if (!b) return; const g = GESTES[+b.dataset.g];
+    $('gt').textContent = g.nom; $('gc').innerHTML = expliqueGeste(g); $('gd').showModal(); $('gd').scrollTop = 0;
+  });
+  $('gd').addEventListener('click', e => { if (e.target === $('gd') || e.target.closest('#gf')) $('gd').close(); });
+  $('plats').addEventListener('toggle', e => { const n = +e.target.closest('.plat')?.dataset.n; if (e.target.open) ouvertes.add(n); else ouvertes.delete(n); }, true);
   $('plats').addEventListener('click', e => {
+    const cv = e.target.closest('[data-cv]');
+    if (cv) { couverts = Math.min(50, Math.max(1, couverts + +cv.dataset.cv)); ecris(CLE + '.couverts', couverts); const n = +cv.closest('.plat').dataset.n, s = cv.dataset.cv;
+      der.plats.forEach((p, i) => { document.querySelector(`.plat[data-n="${i}"] .corps`).outerHTML = fiche(p); }); const nv = document.querySelector(`.plat[data-n="${n}"] [data-cv="${s}"]`); nv.focus({ preventScroll: true }); return; }
     const b = e.target.closest('[data-y]'); if (!b) return; const n = +b.closest('.plat').dataset.n, p = der.plats[n], y = +b.dataset.y, nuits = T.m.nuits;
     const mots = der.plats.map((_, i) => $('mot' + i)?.value || '');
     const ecart = T.gouter(p, y, mots[n].trim());
@@ -89,6 +109,12 @@
   }
   $('cherche').addEventListener('input', savoir);
 
+  function lesGestes() {
+    const q = Pollen.norm($('chg').value).trim(), l = [...GESTES].sort((x, y) => x.nom.localeCompare(y.nom, 'fr')).filter(g => !q || Pollen.norm(g.nom + ' ' + g.but).includes(q));
+    $('lg').innerHTML = l.map(g => `<details><summary>${esc(g.nom)}</summary><div class="pile">${expliqueGeste(g)}</div></details>`).join('') || '<p>Aucun geste sous ce nom.</p>';
+  }
+  $('chg').addEventListener('input', lesGestes);
+
   function memoire(info = '') {
     const m = T.m, l = Object.entries(m.syn).sort((a, b) => b[1] - a[1]), li = a => a.map(([k, v]) => `<li><span>${esc(k.replace('×', ' et '))}</span><b>${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2).replace('.', ',')}</b></li>`).join('');
     const NAT = { herbe: 'herbes fraîches', epice: 'épices', alliace: 'ail et oignon', condiment: 'condiments', noix: 'noix et graines', fruit: 'fruits', laitage: 'laitages', charcut: 'charcuterie', fromage: 'fromages' };
@@ -111,9 +137,9 @@
     $('revb')?.addEventListener('click', () => { $('q').value = r.a + ', ' + r.b; $('qui').value = ''; lance(Date.now()); });
   }
   function route() {
-    const v = ['creer', 'cerveaux', 'savoir', 'memoire'].find(x => '#' + x === location.hash) || 'creer';
-    ['creer', 'cerveaux', 'savoir', 'memoire'].forEach(x => { $('v-' + x).hidden = x !== v; document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current', x === v); });
-    ({ cerveaux, savoir, memoire })[v]?.(); if (pret && v !== 'creer') $('v-' + v).scrollIntoView(); pret = true;
+    const v = ['creer', 'gestes', 'cerveaux', 'savoir', 'memoire'].find(x => '#' + x === location.hash) || 'creer';
+    ['creer', 'gestes', 'cerveaux', 'savoir', 'memoire'].forEach(x => { $('v-' + x).hidden = x !== v; document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current', x === v); });
+    ({ gestes: lesGestes, cerveaux, savoir, memoire })[v]?.(); if (pret && v !== 'creer') $('v-' + v).scrollIntoView(); pret = true;
   }
   addEventListener('hashchange', route);
   // Une nuit par jour : à l'ouverture, le cerveau dort et rêve s'il a vécu quelque chose

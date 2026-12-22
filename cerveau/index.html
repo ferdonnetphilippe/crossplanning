@@ -43,7 +43,14 @@ summary::before{content:"+";font-size:22px;width:24px}details[open]>summary::bef
 .plat>header{grid-column:1/-1;display:grid;gap:8px}
 .doux{color:var(--doux)}
 .ing li,.mem li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--trait)}.ing b,.mem b{font-weight:650;text-align:end;flex:none}
-.et li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0}.et b{color:var(--tom)}
+.plat>.dit,.fiche{grid-column:1/-1}.corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px clamp(20px,4vw,56px);padding-top:12px}
+table{width:100%;border-collapse:collapse}caption{text-align:start;font-weight:650;padding-top:6px}th,td{padding:6px 0;border-bottom:1px solid var(--trait);text-align:start;font-weight:400;vertical-align:top}td{text-align:end;font-weight:650;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.couv button{min-width:44px;padding:0;font-size:20px;line-height:1}.couv button:disabled{opacity:.35;cursor:default}
+.phases{counter-reset:p;display:grid;gap:22px}.phases>li{counter-increment:p;display:grid;gap:8px;padding-left:40px;position:relative}.phases>li::before{content:counter(p);position:absolute;left:0;top:-3px;font:400 26px/1.1 Caprasimo,Georgia,serif;color:var(--tom)}h4{margin:0;font-size:17px;font-weight:700}h4 .doux{font-weight:500}
+.phases ul{display:grid;gap:7px;list-style:disc;padding-left:18px}.ctrl{background:var(--pale);border-radius:10px;padding:8px 12px}
+.ge{display:inline;min-height:0;border:0;border-radius:4px;padding:3px 0;margin:-3px 0;font-weight:650;color:var(--tom);text-decoration:underline;text-underline-offset:3px;text-align:start}
+.pas{list-style:decimal;padding-left:24px;display:grid;gap:8px}#lg details{border-bottom:1px solid var(--trait)}#lg details .pile{padding:4px 0 18px 24px}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:24px;width:min(620px,calc(100vw - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#1d0a19b3}
 .dit{background:var(--pale);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
 .vote{display:grid;gap:10px;grid-column:1/-1;border-top:1px solid var(--trait);padding-top:16px}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px clamp(20px,3vw,40px)}
@@ -51,11 +58,11 @@ summary::before{content:"+";font-size:22px;width:24px}details[open]>summary::bef
 .bar{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:8px;border-radius:9px;background:var(--trait)}.bar i i{background:var(--tom)}
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px clamp(24px,5vw,64px)}
 .gros{font:400 44px/1 Caprasimo,Georgia,serif}footer{font-size:14px}
-@media(max-width:760px){.acc,.plat{grid-template-columns:minmax(0,1fr)}.acc svg{max-width:270px;margin:auto}.et li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:760px){nav{gap:0}nav a{padding:10px 8px;font-size:15px}.acc,.plat,.corps{grid-template-columns:minmax(0,1fr)}.acc svg{max-width:270px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="band haut"><div class="in">
-<nav aria-label="Sections"><a href="#creer">Créer</a><a href="#cerveaux">Cerveaux</a><a href="#savoir">Savoir</a><a href="#memoire">Mémoire</a></nav>
+<nav aria-label="Sections"><a href="#creer">Créer</a><a href="#gestes">Gestes</a><a href="#cerveaux">Cerveaux</a><a href="#savoir">Savoir</a><a href="#memoire">Mémoire</a></nav>
 <div class="acc">
 <div class="pile"><svg id="cerv" viewBox="0 0 420 330" role="group" aria-label="Le cerveau et ses vingt cuisiniers"></svg></div>
 <form id="f" class="pile"><h1>Pollen</h1>
@@ -73,10 +80,12 @@ summary::before{content:"+";font-size:22px;width:24px}details[open]>summary::bef
 </div></div></header>
 <main class="band"><div class="in">
 <section id="v-creer"><form id="ens" class="dit" hidden style="margin-bottom:28px"><h3 id="ent"></h3><p>Dites-moi ce qui fait ce plat, je le retiens et je le réinterprète.</p><label class="b">Son nom<input id="enn" maxlength="60" required></label><label class="b">Deux à cinq ingrédients essentiels<input id="eni" required placeholder="veau, lard, champignon, vin blanc"></label><label class="b">Sa cuisson habituelle, si vous voulez<input id="enc2" maxlength="60" placeholder="en cocotte"></label><p id="ene" role="alert"></p><div class="rang"><button class="fort">Retenir et réinterpréter</button></div></form><div id="plats"></div></section>
+<section id="v-gestes" class="pile" hidden><h2>Les gestes, pas à pas</h2><label class="b">Chercher un geste<input id="chg" autocomplete="off" placeholder="ciseler, déglacer, sabayon"></label><div id="lg"></div></section>
 <section id="v-cerveaux" class="pile" hidden><h2>Vingt cuisines, vingt caractères</h2><p>Chaque cerveau est un personnage inventé, avec sa manière de penser un plat. Leurs exigences bougent avec vos dégustations.</p><div class="gr" id="lc"></div></section>
 <section id="v-savoir" class="pile" hidden><h2>Les bases que tous partagent</h2><label class="b">Chercher une base ou un ingrédient<input id="cherche" autocomplete="off" placeholder="béchamel, safran, braiser"></label><div class="gr" id="ls"></div></section>
 <section id="v-memoire" class="pile" hidden></section>
 </div></main>
 <footer class="band doux" style="padding-top:0"><div class="in pile"><p>Le pourcentage compare chaque plat aux autres idées imaginées pour la même demande, selon le vote des vingt cerveaux et vos notes passées. Ce n'est pas une note de goût.</p><p>Gratuit, sans compte, sans publicité. Vos goûts restent dans ce navigateur.</p><p>Chaque plat est une hypothèse tant que vous ne l'avez pas goûté. Vérifiez toujours les étiquettes : les allergènes affichés sont une aide, pas une garantie.</p></div></footer>
-<script src="data.js"></script><script src="cuisson.js"></script><script src="engine.js"></script><script src="app.js"></script>
+<dialog id="gd" aria-labelledby="gt"><div class="pile"><h2 id="gt"></h2><div id="gc" class="pile"></div><div class="rang"><button type="button" class="fort" id="gf">Revenir à la fiche</button></div></div></dialog>
+<script src="data.js"></script><script src="cuisson.js"></script><script src="gestes.js"></script><script src="fiche.js"></script><script src="engine.js"></script><script src="app.js"></script>
 </body></html>
