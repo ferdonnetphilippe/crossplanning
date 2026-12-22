@@ -1,10 +1,12 @@
-// La Tronche : l'écran.
+// DEMETER : l'écran.
 {
-  const $ = i => document.getElementById(i), { CERVEAUX, CLASSIQUES, BASES, FAMILLES, GOUTS, ALLERGENES } = SAVOIR, CLE = 'latronche.v1', JOUR = 864e5;
+  const $ = i => document.getElementById(i), { CERVEAUX, CLASSIQUES, BASES, FAMILLES, GOUTS, ALLERGENES } = SAVOIR, CLE = 'demeter.v1', JOUR = 864e5;
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), maj = s => s[0].toUpperCase() + s.slice(1);
   const lis = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const ecris = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
-  let T; try { T = Tronche.charger(lis(CLE)); } catch { T = new Tronche(); }
+  // Mémoire enregistrée sous l'ancien nom de l'application : on la reprend
+  if (!lis(CLE)) for (const x of ['', '.saisie']) { const v = lis('latronche.v1' + x); if (v) ecris(CLE + x, v); }
+  let T; try { T = Demeter.charger(lis(CLE)); } catch { T = new Demeter(); }
   const garde = () => ecris(CLE, JSON.stringify(T.m));
   let der = null, actif = null, pret = false;
 
@@ -81,7 +83,7 @@
     const q = simple($('cherche').value.trim());
     const b = BASES.filter(x => !q || simple(x.titre + x.famille + x.texte).includes(q)).map(x => `<article><h3>${esc(x.titre)}</h3><p class="doux">${x.famille}</p><p>${esc(x.texte)}</p></article>`);
     const i = q.length > 1 ? T.tous.filter(x => x.alias.some(a => simple(a).includes(q))).slice(0, 12).map(x => {
-      const pr = T.tous.filter(y => y !== x && y.cat !== x.cat).map(y => [y, TronchePont(x, y)]).sort((a, z) => z[1] - a[1]).slice(0, 6).map(y => y[0].nom);
+      const pr = T.tous.filter(y => y !== x && y.cat !== x.cat).map(y => [y, DemeterPont(x, y)]).sort((a, z) => z[1] - a[1]).slice(0, 6).map(y => y[0].nom);
       return `<article><h3>${esc(maj(x.nom))}</h3><p class="doux">${Object.keys(x.go).map(g => GOUTS[g]).join(', ') || 'goût neutre'}</p><p>Parfums : ${Object.keys(x.ar).map(f => FAMILLES[f]).join(', ') || 'discrets'}.</p><p>Proches au nez : ${esc(pr.join(', '))}.</p><p>Saison : ${x.sai.length === 4 ? 'toute l\'année' : [...x.sai].map(s => ['printemps', 'été', 'automne', 'hiver'][s - 1]).join(', ')}.</p><p>Chez : ${CERVEAUX.filter(c => x.cer.includes(c.id)).map(c => c.nom).join(', ')}.</p></article>`; }) : [];
     $('ls').innerHTML = i.concat(b).join('') || '<p>Rien sous ce nom. Vous pouvez m\'apprendre un ingrédient dans Mémoire.</p>';
   }
@@ -104,8 +106,8 @@
     $('app').addEventListener('submit', e => { e.preventDefault(); const pr = (n, o) => Object.fromEntries(Object.keys(o).filter(k => $(n + k).checked).map(k => [k, 2]));
       const nom = $('an').value, i = T.apprendre({ nom, cat: $('ac').value, ar: pr('ar', FAMILLES), go: pr('go', GOUTS), al: Object.keys(ALLERGENES).filter(k => $('al' + k).checked).join('') }); if (i) garde(); memoire(i ? `« ${i.nom} » est appris. Les vingt cerveaux peuvent s'en servir.` : `« ${nom} » existe déjà.`); });
     $('cop').addEventListener('click', async () => { const t = JSON.stringify(T.m); try { await navigator.clipboard.writeText(t); $('cop').textContent = 'Copiée'; } catch { $('col').value = t; $('col').select(); } });
-    $('imp').addEventListener('click', () => { try { const n = Tronche.charger($('col').value); T = n; garde(); listeClassiques(); dessine(actif); memoire('Mémoire remplacée.'); } catch { memoire('Ce texte n\'est pas une mémoire de La Tronche. Rien n\'a changé.'); } });
-    $('raz').addEventListener('click', e => { if (e.target.dataset.ok) { T = new Tronche(); garde(); listeClassiques(); dessine(actif); memoire('Tout est oublié.'); } else { e.target.dataset.ok = 1; e.target.textContent = 'Confirmer : tout effacer'; } });
+    $('imp').addEventListener('click', () => { try { const n = Demeter.charger($('col').value); T = n; garde(); listeClassiques(); dessine(actif); memoire('Mémoire remplacée.'); } catch { memoire('Ce texte n\'est pas une mémoire de DEMETER. Rien n\'a changé.'); } });
+    $('raz').addEventListener('click', e => { if (e.target.dataset.ok) { T = new Demeter(); garde(); listeClassiques(); dessine(actif); memoire('Tout est oublié.'); } else { e.target.dataset.ok = 1; e.target.textContent = 'Confirmer : tout effacer'; } });
     $('revb')?.addEventListener('click', () => { $('q').value = r.a + ', ' + r.b; $('qui').value = ''; lance(Date.now()); });
   }
   function route() {

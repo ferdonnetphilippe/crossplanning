@@ -1,4 +1,4 @@
-// La Tronche : le moteur. Aucun serveur, aucune dépendance.
+// DEMETER : le moteur. Aucun serveur, aucune dépendance.
 // Vingt cerveaux proposent, votent, puis apprennent de ce que la personne a goûté.
 (function (root) {
   const { INGREDIENTS, CLASSIQUES, FORMES, CERVEAUX, FAMILLES, GOUTS, ALLERGENES } = root.SAVOIR;
@@ -27,7 +27,7 @@
   const communes = (a, b) => Object.keys(FAMILLES).filter(f => a.ar[f] && b.ar[f]);
   function somme(l) { const o = {}; l.forEach(i => { for (const g in i.go) o[g] = Math.max(o[g] || 0, i.go[g]); }); return o; }
 
-  class Tronche {
+  class Demeter {
     constructor(m) { this.m = Object.assign(neuf(), m || {}); }
     get tous() { return INGREDIENTS.concat(this.m.appris); }
     trouve(nom) { return this.tous.find(i => i.nom === nom); }
@@ -281,12 +281,12 @@
       for (const k in m.syn || {}) if (num(m.syn[k], -1, 1) && k.includes('×')) n.syn[k] = m.syn[k];
       for (const k in m.palais || {}) if (num(m.palais[k], -2, 2) && /^[igc]:/.test(k)) n.palais[k] = m.palais[k];
       for (const c of Array.isArray(m.carnet) ? m.carnet.slice(0, 200) : []) if (num(c.y, 0, 1) && ids.includes(c.c)) n.carnet.push({ t: +c.t || 0, nom: String(c.nom).slice(0, 300), y: c.y, mot: String(c.mot || '').slice(0, 300), c: c.c });
-      const T = new Tronche(n), prof = (o, D) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => k in D && num(v, 1, 3)));
+      const T = new Demeter(n), prof = (o, D) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => k in D && num(v, 1, 3)));
       for (const a of Array.isArray(m.appris) ? m.appris.slice(0, 200) : []) if (a && typeof a.nom === 'string') T.apprendre({ nom: a.nom, cat: a.cat, ar: prof(a.ar, FAMILLES), go: prof(a.go, GOUTS), al: a.fl });
       for (const a of Array.isArray(m.plats) ? m.plats.slice(0, 300) : []) if (a && typeof a.nom === 'string' && Array.isArray(a.h) && Array.isArray(a.ame)) T.apprendrePlat({ nom: a.nom, texte: [...a.h, ...a.ame].join(','), cuit: a.cuit === 'la vôtre' ? '' : a.cuit });
       n.age = num(m.age, 0, 1e6) ? m.age : n.carnet.length; n.nuits = num(m.nuits, 0, 1e6) ? m.nuits : 0; n.dernierSommeil = +m.dernierSommeil || 0;
       T.m = n; if (n.nuits) n.reve = T.rever(n.dernierSommeil); return T;
     }
   }
-  root.Tronche = Tronche; root.TronchePont = pont; root.TroncheTraits = TRAITS;
+  root.Demeter = Demeter; root.DemeterPont = pont; root.DemeterTraits = TRAITS;
 })(typeof window === 'undefined' ? globalThis : window);

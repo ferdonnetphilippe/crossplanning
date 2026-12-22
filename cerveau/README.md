@@ -1,4 +1,4 @@
-# La Tronche
+# DEMETER
 
 Application de cuisine gratuite : vingt cerveaux de cuisiniers imaginaires proposent des plats, votent, se contredisent, puis apprennent des dégustations. Sans serveur, sans compte, sans clé d'API : l'hébergement statique suffit et chaque utilisation coûte zéro.
 

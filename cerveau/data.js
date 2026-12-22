@@ -1,4 +1,4 @@
-// La Tronche : connaissances de départ.
+// DEMETER : connaissances de départ.
 // Données originales, écrites pour ce projet : lectures de cuisinier, pas des mesures de laboratoire.
 // N'y copiez pas de base sous licence non commerciale (FlavorDB par exemple).
 (function (root) {
