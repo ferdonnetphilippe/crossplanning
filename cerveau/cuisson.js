@@ -1,4 +1,4 @@
-// DEMETER : les gestes. Transforme un plat choisi en recette exécutable.
+// Pollen : les gestes. Transforme un plat choisi en recette exécutable.
 (function (root) {
   const titre = { poeler: 'à la poêle', rotir: 'au four', braiser: 'en cocotte', pocher: 'en pochage', confire: 'en confit', griller: 'au gril', braise: 'sous la braise', mijoter: 'en mijoté', vapeur: 'à la vapeur', cru: 'en cru', wok: 'au wok', frire: 'en friture', laquer: 'en laque', tempura: 'en tempura', mousse: 'en mousse', fondant: 'en fondant', creme: 'en crème prise', glace: 'glacé', four: 'au four', soupe: 'en soupe', croustillant: 'en croustillant', salade: 'en salade', bouilli: 'à l\'eau' };
   const PAR = {

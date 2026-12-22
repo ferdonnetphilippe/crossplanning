@@ -16,10 +16,10 @@ if (partie !== 'palais') for (const c of CERVEAUX) for (const x of c.idees) {
   for (const h of x.h) assert(CATS.has(h) || INGREDIENTS.some(i => i.nom === h), c.nom + ' : héros ' + h);
   for (const a of x.p) { const i = INGREDIENTS.find(i => i.nom === a); if (!i || !i.cer.includes(c.id) || !/[GLAPK]/.test(i.roles)) { console.log('À CORRIGER', c.nom, a, i ? 'hors garde-manger' : 'absent'); process.exitCode = 1; } }
   if (!H.some(h => x.t.some(t => CUISSON.pour(h).includes(t)))) { console.log('CUISSON IMPOSSIBLE', c.nom, x.dit); process.exitCode = 1; }
-  let vu = false; for (let g = 0; g < 40 && !vu; g++) vu = new Demeter().reflechir([H[g % H.length]], { cerveau: c.id, graine: g, saison: g % 4 + 1, tours: 1 }).plats.some(p => p.idee === x.dit);
+  let vu = false; for (let g = 0; g < 40 && !vu; g++) vu = new Pollen().reflechir([H[g % H.length]], { cerveau: c.id, graine: g, saison: g % 4 + 1, tours: 1 }).plats.some(p => p.idee === x.dit);
   if (!vu) { console.log('JAMAIS VUE', c.nom, x.dit); process.exitCode = 1; }
 }
-const T = new Demeter(), nom = t => T.lire(t).trouves.map(i => i.nom);
+const T = new Pollen(), nom = t => T.lire(t).trouves.map(i => i.nom);
 assert.deepEqual(nom('Carottes, œufs et tomates'), ['carotte', 'œuf', 'tomate']);
 assert.deepEqual(nom('patate douce et citron vert'), ['patate douce', 'citron vert']);
 assert.deepEqual(nom('un bœuf au poivre de Sichuan'), ['bœuf', 'poivre de sichuan']);
@@ -44,8 +44,8 @@ for (const [n, f] of SAVOIR.FORMES.entries()) for (const m of f.mots) for (const
   if (i) for (const p of q.plats) assert([p.heros, ...p.partenaires].some(x => x.nom === i), m + ' perd ' + i); for (const p of q.plats) assert(!/undefined|NaN/.test(JSON.stringify([p.recette, p.classique, p.nom])), p.nom);
 }
 // Un plat inconnu s'apprend, se réinterprète et survit à la sauvegarde
-{ const X = new Demeter(); assert.deepEqual(X.lire('fricandeau du pays').classique, null); assert(X.apprendrePlat({ nom: 'Truc', texte: 'zzz' }).erreur); assert(X.apprendrePlat({ nom: 'Pot-au-feu', texte: 'bœuf, carotte' }).erreur);
-  assert(X.apprendrePlat({ nom: 'Fricandeau du pays', texte: 'veau, lard, oseille, vin blanc', cuit: 'en cocotte' }).plat); const Y = Demeter.charger(JSON.stringify(X.m)); assert.equal(JSON.stringify(Y.m.plats), JSON.stringify(X.m.plats));
+{ const X = new Pollen(); assert.deepEqual(X.lire('fricandeau du pays').classique, null); assert(X.apprendrePlat({ nom: 'Truc', texte: 'zzz' }).erreur); assert(X.apprendrePlat({ nom: 'Pot-au-feu', texte: 'bœuf, carotte' }).erreur);
+  assert(X.apprendrePlat({ nom: 'Fricandeau du pays', texte: 'veau, lard, oseille, vin blanc', cuit: 'en cocotte' }).plat); const Y = Pollen.charger(JSON.stringify(X.m)); assert.equal(JSON.stringify(Y.m.plats), JSON.stringify(X.m.plats));
   const p = Y.reflechir('fricandeau du pays revu', { graine: 1 }).plats[0]; assert.equal(p.classique.nom, 'Fricandeau du pays'); assert(p.partenaires.some(i => i.nom === 'lard')); }
 assert.equal(T.lire('veau, crème').classique, null); assert.equal(T.lire('tarte aux poireaux et chèvre').classique.h[0], 'poireau'); assert.deepEqual(nom('tarte aux poireaux et chèvre'), ['fromage de chèvre']); for (const q of ['quiche aux poireaux', 'gratin de panais', 'quiche lorraine']) for (const p of T.reflechir(q, { graine: 2, saison: 4 }).plats) assert.equal(p.tech, 'four'); assert.equal(T.lire('tarte à la mangue').classique.dessert, true);
 for (const q of ['', 'veau', 'fraise', 'aubergine, tomate']) for (const c of [null, 'g']) { const x = T.reflechir(q, { graine: 5, saison: 3, exigeant: true, cerveau: c }); assert(x.plats.length, 'exigeant vide ' + q); if (!c) assert(!x.faute, 'trop peu d’idées ' + q); if (!x.faute) for (const p of x.plats) assert(p.rang >= .9 && p.rang < 1); }
@@ -62,17 +62,17 @@ console.log(INGREDIENTS.length, 'ingrédients,', n, 'demandes : plats conformes'
 }
 if (partie !== 'plats') {
 // Apprentissage : un accord aimé remonte, un accord raté descend
-const A = new Demeter(), o = { saison: 3, graine: 7 }; const p = A.reflechir('agneau', o).plats[0];
+const A = new Pollen(), o = { saison: 3, graine: 7 }; const p = A.reflechir('agneau', o).plats[0];
 const v0 = A.vote(p.cerveau, p.heros, p.partenaires, p.o).note; for (let i = 0; i < 4; i++) A.gouter(p, 1); assert(A.vote(p.cerveau, p.heros, p.partenaires, p.o).note > v0);
-const B = new Demeter(), k = B.reflechir('agneau', o).plats[0]; for (let i = 0; i < 4; i++) B.gouter(k, 0); assert(B.vote(k.cerveau, k.heros, k.partenaires, k.o).note < v0);
+const B = new Pollen(), k = B.reflechir('agneau', o).plats[0]; for (let i = 0; i < 4; i++) B.gouter(k, 0); assert(B.vote(k.cerveau, k.heros, k.partenaires, k.o).note < v0);
 // Personnes simulées aux goûts différents : 60 plats goûtés, puis jugement sur 180 plats jamais goûtés.
 // tri = chance qu'un plat aimé soit mieux noté qu'un plat rejeté (0,5 = hasard).
 const PALAIS = { 'aime le piquant': p => p.partenaires.some(i => i.go.p >= 2), 'fuit le très salé': p => !p.partenaires.some(i => i.go.l >= 3), 'aime les herbes': p => p.partenaires.some(i => i.cat === 'herbe'), 'fuit l’amer': p => !p.partenaires.some(i => i.go.m) };
-const neufs = Array.from({ length: 60 }, (_, g) => new Demeter().reflechir('', { saison: 2, graine: 5000 + g, tours: 1 }).plats).flat();
+const neufs = Array.from({ length: 60 }, (_, g) => new Pollen().reflechir('', { saison: 2, graine: 5000 + g, tours: 1 }).plats).flat();
 const tri = (X, f) => { const a = neufs.filter(f).map(p => X.conseil(p)), b = neufs.filter(p => !f(p)).map(p => X.conseil(p)); let s = 0; a.forEach(x => b.forEach(y => s += x > y ? 1 : x === y ? .5 : 0)); return s / a.length / b.length; };
 let C; for (const [n, f] of Object.entries(PALAIS)) {
-  let avant = tri(new Demeter(), f), apres = 0, d = 0, z = 0; const N = 4;  // moyenne de 4 vies différentes
-  for (let vie = 0; vie < N; vie++) { C = new Demeter();
+  let avant = tri(new Pollen(), f), apres = 0, d = 0, z = 0; const N = 4;  // moyenne de 4 vies différentes
+  for (let vie = 0; vie < N; vie++) { C = new Pollen();
     for (let g = 0; g < 60; g++) { const q = C.reflechir('', { saison: 2, graine: vie * 1000 + g, tours: 1 }).plats[0], y = f(q) ? 1 : 0; if (g < 15) d += y; if (g >= 45) z += y; C.gouter(q, y); }
     apres += tri(C, f) / N; }
   console.log(n.padEnd(20), 'tri', avant.toFixed(2), '->', apres.toFixed(2), '| plats aimés au début', Math.round(d / N / .15) + ' %, à la fin', Math.round(z / N / .15) + ' %');
@@ -80,8 +80,8 @@ let C; for (const [n, f] of Object.entries(PALAIS)) {
 }
 assert(C.m.nuits === 12 && C.m.reve);
 // Sauvegarde et restauration
-C.apprendre({ nom: 'Salsifis', cat: 'legume', ar: { S: 2 }, go: { s: 1 }, al: 'Y' }); const D = Demeter.charger(JSON.stringify(C.m));
-assert.equal(D.lire('salsifis').trouves[0].nom, 'salsifis'); assert.equal(D.trouve('salsifis').fl, 'Y'); assert.deepEqual(D.m.syn, C.m.syn); assert.deepEqual(D.m.palais, C.m.palais); assert(D.m.reve, 'rêve perdu'); assert.throws(() => Demeter.charger('{}'));
+C.apprendre({ nom: 'Salsifis', cat: 'legume', ar: { S: 2 }, go: { s: 1 }, al: 'Y' }); const D = Pollen.charger(JSON.stringify(C.m));
+assert.equal(D.lire('salsifis').trouves[0].nom, 'salsifis'); assert.equal(D.trouve('salsifis').fl, 'Y'); assert.deepEqual(D.m.syn, C.m.syn); assert.deepEqual(D.m.palais, C.m.palais); assert(D.m.reve, 'rêve perdu'); assert.throws(() => Pollen.charger('{}'));
 console.log('apprentissage et sauvegarde : tout passe');
 }
-if (partie === 'exemples') for (const q of ['agneau', 'aubergine et tomate', 'cabillaud', 'fraise', 'poulet, gingembre']) { console.log('\n##', q); for (const p of new Demeter().reflechir(q, { saison: 4, graine: 3 }).plats) console.log('-', p.cerveau.nom, Math.round(p.note * 100), p.nom, '|', p.objection); }
+if (partie === 'exemples') for (const q of ['agneau', 'aubergine et tomate', 'cabillaud', 'fraise', 'poulet, gingembre']) { console.log('\n##', q); for (const p of new Pollen().reflechir(q, { saison: 4, graine: 3 }).plats) console.log('-', p.cerveau.nom, Math.round(p.note * 100), p.nom, '|', p.objection); }
