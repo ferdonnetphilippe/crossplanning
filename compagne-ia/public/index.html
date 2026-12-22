@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17212b">
+  <title>Compagne IA</title>
+  <link rel="icon" href="icone.svg">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="visage" viewBox="0 0 200 200">
+      <rect width="200" height="200" class="fond"/>
+      <path class="cheveux" d="M100 26c-44 0-62 32-60 72 1 34-8 62-18 84h156c-10-22-19-50-18-84 2-40-16-72-60-72z"/>
+      <path class="peau ombre" d="M82 128h36v34c0 12-36 12-36 0z"/>
+      <path class="habit" d="M24 204c4-32 34-42 58-46 6 12 30 12 36 0 24 4 54 14 58 46z"/>
+      <ellipse class="peau" cx="100" cy="98" rx="39" ry="47"/>
+      <path class="cheveux" d="M58 96c-2-38 18-56 44-56s44 18 40 56c-6-22-20-32-34-38-10 16-32 20-50 38z"/>
+      <path class="trait" d="M74 86q9-6 18-1M108 85q9-5 18 1"/>
+      <g class="yeux"><ellipse cx="83" cy="98" rx="5" ry="6"/><ellipse cx="117" cy="98" rx="5" ry="6"/></g>
+      <path class="trait fin" d="M100 102q-4 9 1 11"/>
+      <path class="levres" d="M87 124q13 11 26 0q-13-4-26 0z"/>
+    </symbol>
+  </svg>
+
+  <main id="accueil" hidden>
+    <form id="form-profil">
+      <svg class="portrait grand" aria-hidden="true"><use href="#visage"/></svg>
+      <h1 id="titre-profil">Faites connaissance</h1>
+      <p class="note">Elle est une intelligence artificielle, pas une vraie personne. Choisis qui elle est pour toi.</p>
+
+      <div class="deux">
+        <label>Son prénom <input name="nom" maxlength="30" value="Élia" required></label>
+        <label>Ton prénom <input name="prenom" maxlength="30" autocomplete="given-name"></label>
+      </div>
+
+      <fieldset>
+        <legend>Votre relation</legend>
+        <label class="choix"><input type="radio" name="relation" value="amoureuse"><span><b>Amoureuse</b> Tendre et attentive</span></label>
+        <label class="choix"><input type="radio" name="relation" value="complice" checked><span><b>Complice</b> Une amie franche et drôle</span></label>
+        <label class="choix"><input type="radio" name="relation" value="projets"><span><b>De projets</b> Pour réfléchir et avancer à deux</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Son caractère <small>(4 maximum)</small></legend>
+        <div id="traits" class="puces"></div>
+      </fieldset>
+
+      <label>Ce qui la passionne <input name="passions" maxlength="200" placeholder="cuisine, cinéma, randonnée"></label>
+
+      <fieldset>
+        <legend>Ses couleurs</legend>
+        <div class="deux">
+          <label>Cheveux <input type="color" name="cheveux" value="#3b2230"></label>
+          <label>Peau <input type="color" name="peau" value="#e0a98a"></label>
+        </div>
+      </fieldset>
+
+      <label class="majeur"><input type="checkbox" name="majeur" required> J'ai 18 ans ou plus</label>
+      <button class="principal">Commencer</button>
+    </form>
+  </main>
+
+  <main id="discussion" hidden>
+    <header>
+      <svg class="portrait" id="portrait" aria-hidden="true"><use href="#visage"/></svg>
+      <div class="qui"><strong id="nom"></strong><span id="etat">Compagne IA</span></div>
+      <button id="btn-voix" class="icone" aria-pressed="false">Voix</button>
+      <button id="btn-reglages" class="icone">Réglages</button>
+    </header>
+    <section id="fil" role="log" aria-live="polite"></section>
+    <form id="form-message">
+      <button type="button" id="btn-micro" class="icone" hidden>Dicter</button>
+      <textarea id="saisie" rows="1" maxlength="8000" placeholder="Écris-lui…" aria-label="Ton message"></textarea>
+      <button id="btn-envoi" class="principal">Envoyer</button>
+    </form>
+  </main>
+
+  <dialog id="reglages" aria-labelledby="titre-reglages">
+    <h2 id="titre-reglages">Réglages</h2>
+    <h3>Ses souvenirs de toi</h3>
+    <p class="note">Elle note ce qui compte au fil de vos échanges. Tu peux tout corriger.</p>
+    <ul id="souvenirs"></ul>
+    <form id="form-souvenir">
+      <input id="nouveau-souvenir" maxlength="200" placeholder="Ajouter un souvenir" aria-label="Nouveau souvenir">
+      <button>Ajouter</button>
+    </form>
+    <p class="note">Tes messages et ses souvenirs sont gardés dans ce navigateur. Pour qu'elle réponde, ils sont envoyés à l'API d'Anthropic.</p>
+    <div class="actions">
+      <button id="btn-profil">Modifier son profil</button>
+      <button id="btn-export">Exporter mes données</button>
+      <button id="btn-vider" class="danger">Effacer la conversation</button>
+      <button id="btn-tout" class="danger">Tout supprimer</button>
+    </div>
+    <button id="btn-fermer" class="principal">Fermer</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

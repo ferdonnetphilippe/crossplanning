@@ -1,0 +1,10 @@
+{
+  "name": "Compagne IA",
+  "short_name": "Compagne",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#17212b",
+  "theme_color": "#17212b",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
