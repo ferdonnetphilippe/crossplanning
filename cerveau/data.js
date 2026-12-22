@@ -21,7 +21,7 @@ veau|boeuf|H|S1E2|u2g1|abdf||v
 agneau/gigot/souris d'agneau|agneau|H|S2E2M1|u2g3|abcefghijrs|123|v
 porc/échine/filet mignon|porc|H|S2E1|u2g2|abdeklmnopst||vx
 poitrine de porc|porc|H|S2M2|u2g3|bdeklmnost||vx
-poulet/volaille/pintade|volaille|H|S1M1E1|u2g1|abcdefghijklmnopqrst||v
+poulet/volaille/pintade/coquelet|volaille|H|S1M1E1|u2g1|abcdefghijklmnopqrst||v
 canard/magret|canard|H|S2M1E1|u2g3|abdiklm|34|v
 cabillaud/lieu/morue fraîche|poisson|H|S2V1|u2l1|abdefhkmqst|1234|vFr
 saumon/truite|poisson|H|S2V1E1|u2g2|abkmnpst||vFr
@@ -38,7 +38,7 @@ halloumi|fromage|H|E2|l3g2u1|fg||Dw
 feta|fromage|HG|E2S1|l3a2g2|fgi||Dwr
 burrata/mozzarella|fromage|HG|E3|g3|d|123|Dwr
 paneer|fromage|H|E2|g2|j||Dw
-fromage de chèvre/chèvre frais|fromage|HL|E2V1|a2g2l1|abceh|123|Dwr
+fromage de chèvre/chèvre frais/chèvre/bûche de chèvre|fromage|HL|E2V1|a2g2l1|abceh|123|Dwr
 aubergine|legume|HG|V1M2|m1g1|abcdefghijklmnqrt|23|
 courgette|legume|HG|V3|s1|abcdefghiko|2|r
 tomate|legume|HGA|C3S1V2|a2s1u2|abcdefghijklopqrt|2|r
@@ -162,7 +162,7 @@ câpres|condiment|A|S2V1|l2a2|abdf||
 cornichon|condiment|AK|V2|a3|abs||U
 beurre|gras|L|E3|g3|abcs||Dw
 beurre noisette|gras|L|M3E2|g3|abcs||Dw
-crème|laitage|LD|E3|g3|abst||Dw
+crème/crème fraîche|laitage|LD|E3|g3|abst||Dw
 yaourt/labneh|laitage|LAD|E2|a2g1|fghijr||Dwr
 skyr|laitage|LAD|E2|a2|s||Dwr
 mascarpone|laitage|LD|E3|g3s1|d||Dwrs
@@ -197,8 +197,8 @@ moutarde|condiment|LP|S2V1|p2a1|abcs||UW
 anchois|condiment|P|S3|l3u3|abde||vF
 parmesan|fromage|KP|E2S1M1|u3l2|d||Dwr
 pecorino|fromage|KP|E2S1|l3u2|d||Dwr
-comté|fromage|HK|E2M2|u3g2|abc||Dwr
-lard/lardons/guanciale|charcut|PK|M2S1|l2g3u2|abdlnst||vx
+comté/gruyère/emmental|fromage|HK|E2M2|u3g2|abc||Dwr
+lard/lardons/guanciale/bacon/poitrine fumée|charcut|PK|M2S1|l2g3u2|abdlnst||vx
 chorizo|charcut|P|M2C1|l2g3p1|e||vx
 crevettes séchées|condiment|P|S3M1|u3l2|klqt||vCh
 aji amarillo|condiment|LP|C3E1|p2|p||
@@ -215,7 +215,7 @@ cacahuète/arachide|noix|KD|M2|g2|klnopqt||P
 sésame grillé/sésame|noix|KD|M3|g2|fghlmnt||Z
 dukkah|noix|K|M3T2|l1g1|gh||NZ
 graines de courge/pépites de courge|noix|KD|V1M2|g2|cos||
-grué de cacao/cacao/chocolat noir|noix|KPD|M3E1|m3g1|aodtc||s
+grué de cacao/cacao|noix|KPD|M3E1|m3g1|aodtc||s
 panko/chapelure|croute|K|M2||abdfmn||G
 oignon frit/oignons frits|croute|K|M3S1|s1|agijk||G
 nori|algue|KP|S3M1|u3l1|mn||
@@ -249,6 +249,33 @@ eau de rose|fleur|PD|R3||fghij||s
 hibiscus/bissap|fleur|PAD|C2|a3|qot||
 thé matcha/matcha|fleur|PD|V3S1|m2|m||s
 café|fleur|PD|M3|m3|dfort||s
+dinde|volaille|H|S1M1|u2|abst||v
+lapin|volaille|H|S1V1|u2|abdeh||v
+bœuf haché/viande hachée/steak haché/haché|hache|H|S2M2|u3g2|abdfghlot||v
+saucisse/chair à saucisse|hache|H|S2M1|u2g3l2|abdest||vx
+jambon/jambon blanc|charcut|PK|S2M1|l2u2|abdes||vx
+langoustine|mer|H|S2E1|u2s2|abems||vC
+crabe/tourteau|mer|H|S2E1|u2s2|abklmt||vC
+calamar/encornet/seiche|mer|H|S2|u2|defklmn||vM
+lotte|poisson|H|S2|u2|abdeh||vF
+pâte brisée|pate|G|M1E1||abc||GDw
+pâte feuilletée|pate|G|M1E2|g2|abc||GDw
+pâte à pizza|pate|G|M1||d||G
+feuille de filo/filo/feuille de brick/brick|pate|G|M1||fgh||G
+pâte à raviolis|pate|G|M1||dln||G
+pain/pain de campagne/baguette/brioche/pain burger|pain|GK|M2||abcdegh||G
+nouilles de blé/nouilles/nouilles ramen|pates|HG|M1||lmn||G
+laitue/romaine/salade verte|legume|G|V2||abcdkot||r
+olive/olives|condiment|AK|V2S1|l2m1|bdefgh||
+choucroute|condiment|GA|S3|a2l1|bs||
+reblochon/fromage à raclette/raclette|fromage|HK|E3S1|g3l2|ab||Dw
+roquefort/fromage bleu/gorgonzola|fromage|LK|E2S3|l3g3|abd||Dw
+pois cassé/pois cassés/fève/fèves|legsec|HG|V2S1|s1|abhs||
+marron/marrons/châtaigne/châtaignes|noix|KD|M1E1|s2|abcd|34|
+noix de coco|noix|KD|E2M1|g2s1|jkqt||
+caramel|sucre|LPD|M3E1|s3m1|abst||s
+chocolat noir/chocolat|chocolat|HPD|M3E1|m2s2g2|abdot||s
+lait/lait entier|lait|HD|E2|s1|abcdfghijst||Dws
 rhum|fleur|PD|E2M1||t||os`;
 
   const CERVEAUX = [
@@ -390,7 +417,330 @@ poulet yassa/yassa;q;poulet,cabillaud;mariné, grillé, mijoté;oignon,citron ve
 doro wat;r;poulet;mijoté;berbéré,oignon,niter kibbeh;L'oignon fondu à sec et le berbéré.
 gravlax/saumon gravlax;s;saumon;salé, cru;aneth,moutarde,concombre;L'aneth, le sel, la sauce moutarde.
 gumbo;t;crevette,poulet;mijoté;gombo,sofrito créole,riz;Le roux brun, le gombo, le trio de légumes.
-colombo de poulet/colombo de porc;t;poulet,porc;mijoté;curry colombo,citron vert,patate douce;L'épice douce et le citron vert.`.split('\n').map(l => { const [n, c, h, cuit, ame, garde] = l.split(';'), a = n.split('/'); return { nom: a[0], alias: a, c, h: h.split(','), cuit, ame: ame.split(','), garde }; });
+colombo de poulet/colombo de porc;t;poulet,porc;mijoté;curry colombo,citron vert,patate douce;L'épice douce et le citron vert.
+bœuf wellington/wellington;a;bœuf;au four, en croûte;pâte feuilletée,champignon,moutarde
+veau orloff/rôti orloff;a;veau;au four;comté,champignon,oignon
+tournedos rossini/rossini;a;bœuf;à la poêle;jus de viande,champignon,pain
+bœuf stroganoff/stroganoff;s;bœuf;sauté;crème,champignon,paprika fumé
+paupiettes de veau/paupiette;b;veau;braisé;champignon,vin blanc,saucisse
+escalope à la normande/escalope normande;b;veau;à la poêle;crème,champignon,pomme
+escalope milanaise/milanaise;d;veau;pané;panko,citron,parmesan
+saltimbocca;d;veau;à la poêle;jambon,sauge,vin blanc
+vitello tonnato;d;veau;poché, servi froid;thon,câpres,anchois
+veau marengo/marengo;b;épaule de veau;mijoté;tomate,champignon,vin blanc
+tête de veau/veau ravigote;b;épaule de veau;poché;câpres,cornichon,cerfeuil
+bœuf carottes/bœuf aux carottes;b;joue de bœuf;mijoté;carotte,oignon,thym
+daube provençale/daube;b;joue de bœuf;à l'étouffée;vin rouge,olive,orange
+carbonade flamande/carbonade;b;joue de bœuf;mijoté à la bière;oignon,pain,moutarde
+steak tartare/tartare de bœuf;b;bœuf;haché cru;câpres,moutarde,cornichon
+steak frites/entrecôte frites;b;bœuf;à la poêle;pomme de terre,beurre,échalote
+goulash/goulasch;s;joue de bœuf;mijoté;oignon,poivron,paprika fumé
+chili con carne/chili;o;bœuf haché;mijoté;haricot noir,tomate,cumin
+hamburger/burger/cheeseburger;t;bœuf haché;au gril;pain,oignon,cornichon
+boulettes suédoises/boulette suédoise;s;bœuf haché;à la poêle;crème,cassis,pomme de terre
+boulettes à la tomate/boulette;d;bœuf haché;mijoté;sauce tomate,parmesan,pain
+tomates farcies/tomate farcie;b;saucisse,tomate;au four;tomate,riz,persil
+courgettes farcies/petits farcis;c;courgette;au four;bœuf haché,riz,menthe
+chou farci;b;saucisse;braisé;chou,carotte,lard
+endives braisées;b;endive;braisé;beurre,citron,noix
+gigot d'agneau/gigot aux flageolets;b;agneau;rôti;haricot blanc,ail,romarin
+souris d'agneau confite;b;agneau;confit;miel,thym,ail
+irish stew;s;agneau;mijoté;pomme de terre,carotte,oignon
+kebab/döner/doner;f;agneau;à la broche;pain,yaourt,oignon
+kefta/kefta à la tomate;h;bœuf haché;mijoté;sauce tomate,cumin,œuf
+kibbeh/kebbé;g;bœuf haché;frit;boulgour,pignon de pin,menthe
+souvlaki/gyros;f;porc;au gril;yaourt,concombre,origan
+rogan josh;j;agneau;mijoté;yaourt,cardamome,cannelle
+biryani;j;poulet,agneau;à l'étouffée;riz basmati,safran,yaourt
+tandoori/poulet tandoori;j;poulet;au four très chaud;yaourt,garam masala,citron
+korma;j;poulet,agneau;mijoté;yaourt,noix de cajou,cardamome
+vindaloo;j;porc,agneau;mijoté;vinaigre de cidre,piment,ail
+palak paneer/saag paneer;j;paneer;mijoté;épinard,ail,garam masala
+dal/dahl/dhal;j;lentille;mijoté;curcuma,cumin,ghee
+samosa;j;pomme de terre;frit;feuille de filo,petit pois,cumin
+aloo gobi;j;pomme de terre,chou-fleur;mijoté;chou-fleur,curcuma,cumin
+choucroute garnie/choucroute alsacienne;b;saucisse;à l'étouffée;choucroute,lard,pomme de terre
+potée auvergnate/potée;b;poitrine de porc;bouilli;chou,carotte,haricot blanc
+rôti de porc à la moutarde/rôti de porc;b;porc;rôti;moutarde,thym,pomme
+porc aux pruneaux;b;porc;rôti;pruneau,vin blanc,crème
+saucisse lentilles/saucisses aux lentilles;b;saucisse;mijoté;lentille,moutarde,carotte
+rougail saucisse/rougail;t;saucisse;mijoté;tomate,gingembre,piment
+porc au caramel;k;poitrine de porc;mijoté;caramel,nuoc-mâm,ail
+travers de porc/ribs/spare ribs;t;poitrine de porc;laqué;miel,paprika fumé,vinaigre de cidre
+pulled pork/porc effiloché;t;poitrine de porc;confit;vinaigre de cidre,paprika fumé,pain
+tacos al pastor;o;porc;à la broche;tortilla de maïs,ananas,piment chipotle
+carnitas;o;poitrine de porc;confit;orange,tortilla de maïs,oignon
+feijoada;t;poitrine de porc;mijoté;haricot noir,orange,farofa
+tonkatsu;m;porc;pané;panko,chou,moutarde
+char siu;l;poitrine de porc;laqué;miel,sauce soja,anis étoilé
+poulet rôti/poulet du dimanche;b;poulet;rôti;beurre,thym,pomme de terre
+poule au pot;b;poulet;poché;poireau,carotte,riz
+poulet à la crème/poulet vallée d'auge;b;poulet;mijoté;crème,pomme,champignon
+poulet à l'estragon;b;poulet;mijoté;estragon,crème,vin blanc
+poulet chasseur;b;poulet;mijoté;champignon,tomate,vin blanc
+poulet aux quarante gousses/poulet quarante gousses d'ail;b;poulet;à l'étouffée;ail,thym,huile d'olive
+poulet cordon bleu/cordon bleu;b;poulet;pané;jambon,comté,panko
+poulet frit/fried chicken;t;poulet;frit;panko,paprika fumé,piment
+nuggets/nugget;t;poulet;frit;panko,miel,moutarde
+poulet au citron/tajine de poulet au citron;h;poulet;à l'étouffée;citron confit,olive,safran
+pastilla;h;poulet;en croûte;feuille de filo,amande,cannelle
+poulet au curry vert/curry vert;k;poulet;mijoté;lait de coco,galanga,piment
+curry rouge/poulet au curry rouge;k;canard,poulet;mijoté;lait de coco,ananas,piment
+massaman;k;bœuf,poulet;mijoté;lait de coco,cacahuète,tamarin
+poulet kung pao/kung pao/gong bao;l;poulet;au wok;cacahuète,poivre de sichuan,vinaigre noir
+poulet teriyaki;m;poulet;laqué;sauce soja,gingembre,miel
+karaage;m;poulet;frit;sauce soja,gingembre,citron
+yakitori;m;poulet;au gril;sauce soja,oignon nouveau,sésame grillé
+jambalaya;t;crevette,poulet;mijoté;riz,sofrito créole,chorizo
+dinde aux marrons;b;dinde;rôti;marron,beurre,thym
+lapin à la moutarde;b;lapin;mijoté;moutarde,crème,thym
+lapin chasseur;b;lapin;mijoté;champignon,tomate,vin blanc
+magret au miel/magret de canard au miel;b;canard;à la poêle;miel,vinaigre de xérès,thym
+confit de canard;b;canard;confit;pomme de terre,ail,persil
+canard aux cerises/canard montmorency;a;canard;rôti;cerise,vinaigre de xérès,jus de viande
+gratin de poisson/tourte de poisson/fish pie;s;cabillaud;gratiné;pomme de terre,crème,aneth
+fish and chips;s;cabillaud;frit;pomme de terre,petit pois,vinaigre de cidre
+aïoli garni/grand aïoli;b;cabillaud;poché;aïoli,carotte,pomme de terre
+truite aux amandes/poisson aux amandes;a;saumon;à la poêle;amande,beurre noisette,citron
+saumon à l'oseille;a;saumon;à la poêle;crème,épinard,citron
+saumon en croûte/koulibiac/coulibiac;a;saumon;en croûte;pâte feuilletée,épinard,aneth
+poisson au beurre blanc;a;bar,cabillaud;poché;beurre blanc,poireau,cerfeuil
+lotte à l'armoricaine/lotte à l'américaine;a;lotte;mijoté;tomate,vin blanc,estragon
+thon à la basquaise/marmitako;e;thon;mijoté;pomme de terre,poivron,paprika fumé
+sardines grillées;e;maquereau;au gril;citron,ail,persil
+escabèche;e;maquereau;frit puis mariné;vinaigre de xérès,carotte,laurier
+maquereaux au vin blanc;b;maquereau;mariné;vin blanc,carotte,baies roses
+harengs pommes à l'huile;b;maquereau;mariné;pomme de terre,oignon,vinaigre de cidre
+tataki de thon/tataki;m;thon;à peine saisi;sauce soja,sésame grillé,gingembre
+sashimi;m;thon,saumon,bar;cru;sauce soja,wasabi,radis
+sushi/maki/chirashi;m;thon,saumon;cru, sur riz;riz,vinaigre de riz,nori
+poke bowl/poké;m;thon,saumon;cru, en bol;riz,avocat,sauce soja
+black cod au miso/cabillaud au miso;m;cabillaud;laqué;miso,gingembre,yuzu
+accras de morue/accras;t;cabillaud;frit;piment,oignon nouveau,citron vert
+court-bouillon créole/blaff;t;cabillaud;poché;tomate,citron vert,thym
+thieboudienne/thiéboudiène/ceebu jen;q;cabillaud;mijoté;riz,sauce tomate,carotte
+moqueca;t;cabillaud,crevette;mijoté;lait de coco,poivron,citron vert
+amok;k;cabillaud;à la vapeur;lait de coco,citronnelle,galanga
+moules marinières/moule marinière;b;moule;à couvert;vin blanc,échalote,persil
+moules frites/moules à la crème;b;moule;à couvert;pomme de terre,crème,échalote
+coquilles saint-jacques à la bretonne/saint-jacques à la bretonne;b;saint-jacques;gratiné;échalote,panko,beurre
+bisque/bisque de langoustines;a;langoustine;en soupe;crème,tomate,estragon
+cocktail de crevettes;t;crevette;servi froid;avocat,laitue,citron
+crevettes à l'ail/gambas al ajillo;e;crevette;à la poêle;ail,huile d'olive,piment
+crevettes sel et poivre;l;crevette;frit;poivre de sichuan,oignon nouveau,piment
+tom yam/tom yum;k;crevette;en bouillon;citronnelle,galanga,citron vert
+tom kha gai/tom kha;k;poulet;en bouillon;lait de coco,galanga,citron vert
+laksa;k;crevette;en bouillon;lait de coco,nouilles de riz,citronnelle
+calamars à la romaine/calamars frits;d;calamar;frit;citron,persil,aïoli
+calamars farcis;e;calamar;mijoté;riz,sauce tomate,persil
+risotto aux fruits de mer;d;riz;mouillé peu à peu;crevette,vin blanc,persil
+risotto aux champignons;d;riz;mouillé peu à peu;champignon,parmesan,beurre
+lasagnes/lasagne/lasagnes bolognaise;d;pâtes;gratiné;bœuf haché,sauce tomate,parmesan
+spaghetti bolognaise/bolognaise/pâtes bolognaise;d;pâtes;mijoté;bœuf haché,sauce tomate,vin rouge
+cacio e pepe;d;pâtes;lié à l'eau de cuisson;pecorino,poivre noir
+amatriciana;d;pâtes;mijoté;lard,sauce tomate,pecorino
+arrabbiata/pâtes arrabiata;d;pâtes;mijoté;sauce tomate,piment,ail
+puttanesca;d;pâtes;mijoté;olive,câpres,anchois
+pâtes au pesto;d;pâtes;à l'eau;pesto,haricot vert,pomme de terre
+vongole/spaghetti alle vongole;d;pâtes;à la poêle;moule,ail,vin blanc
+gnocchi/gnocchis;d;pomme de terre;poché;parmesan,sauge,beurre noisette
+raviolis ricotta épinards/ravioli;d;épinard;poché;pâte à raviolis,ricotta,parmesan
+pizza margherita/margherita/pizza;d;tomate;au four très chaud;pâte à pizza,burrata,basilic
+arancini;d;riz;frit;parmesan,safran,panko
+minestrone;d;haricot blanc;en soupe;tomate,carotte,parmesan
+caponata;d;aubergine;mijoté;tomate,câpres,vinaigre balsamique
+salade caprese/caprese/tomate mozzarella;d;tomate;cru;burrata,basilic,huile d'olive
+panzanella;d;tomate;cru;pain,concombre,basilic
+polenta aux champignons;d;polenta;au fouet;champignon,parmesan,thym
+tortilla espagnole/tortilla de patatas;e;pomme de terre;à la poêle;œuf,oignon,huile d'olive
+patatas bravas;e;pomme de terre;frit;paprika fumé,tomate,aïoli
+gaspacho/gazpacho;e;tomate;cru, mixé;concombre,poivron,vinaigre de xérès
+salmorejo;e;tomate;cru, mixé;pain,ail,jambon
+fideuà;e;pâtes;en plat large;calamar,safran,aïoli
+fabada;e;haricot blanc;mijoté;chorizo,lard,paprika fumé
+croquetas/croquettes de jambon;e;jambon;frit;lait,panko,muscade
+salade grecque/horiatiki;f;tomate;cru;concombre,feta,olive
+tzatziki;f;concombre;cru;yaourt,menthe,ail
+spanakopita;f;épinard;en croûte;feuille de filo,feta,aneth
+imam bayildi;f;aubergine;confit;tomate,oignon,huile d'olive
+dolmas/feuilles de vigne;f;riz;poché;aneth,citron,pignon de pin
+menemen;f;œuf;brouillé;tomate,poivron,feta
+çılbır/cilbir/œufs turcs;f;œuf;poché;yaourt,piment,aneth
+chakchouka/shakshuka;h;œuf;poché dans la sauce;tomate,poivron,cumin
+baba ganoush/caviar d'aubergine/moutabal;g;aubergine;brûlé;tahini,citron,ail
+taboulé;g;boulgour;cru;persil,tomate,citron
+fattouche/fattoush;g;tomate;cru;sumac,pain,concombre
+mujaddara/moujadara;g;lentille;mijoté;riz,oignon frit,cumin
+harira;h;pois chiche;en soupe;lentille,tomate,coriandre fraîche
+zaalouk;h;aubergine;écrasé;tomate,ail,cumin
+bricks/brik à l'œuf/brick à l'œuf;h;œuf;frit;feuille de filo,thon,câpres
+ghormeh sabzi;i;agneau;mijoté;persil,fenugrec,haricot noir
+kuku sabzi;i;œuf;à la poêle;persil,aneth,noix
+tahdig;i;riz;croûté;safran,yaourt,beurre
+pho/phở;k;bœuf;en bouillon;nouilles de riz,anis étoilé,menthe
+bo bun/bún bò;k;bœuf;au wok;nouilles de riz,nuoc-mâm,cacahuète
+banh mi;k;poitrine de porc;en sandwich;pain,carotte,coriandre fraîche
+nems/nem/rouleaux de printemps;k;porc,crevette;frit;nouilles de riz,carotte,nuoc-mâm
+bœuf lôc lac/bœuf loc lac/lok lak;k;bœuf;au wok;poivre noir,citron vert,tomate
+larb/laap;k;porc;à la poêle;citron vert,menthe,nuoc-mâm
+som tam/salade de papaye;k;concombre;pilé;citron vert,cacahuète,nuoc-mâm
+mapo tofu/ma po tofu;l;tofu;mijoté;bœuf haché,poivre de sichuan,piment
+riz cantonais/riz sauté;l;riz;au wok;œuf,jambon,petit pois
+dan dan/nouilles dan dan;l;nouilles de blé;à l'eau;porc,poivre de sichuan,sésame grillé
+chow mein/nouilles sautées;l;nouilles de blé;au wok;chou,sauce soja,oignon nouveau
+wonton/raviolis chinois/dim sum/jiaozi;l;porc,crevette;à la vapeur;pâte à raviolis,gingembre,vinaigre noir
+aubergine du sichuan/aubergine sauce poisson;l;aubergine;au wok;vinaigre noir,ail,piment
+bœuf aux oignons;l;bœuf;au wok;oignon,sauce soja,gingembre
+poisson vapeur au gingembre;l;bar;à la vapeur;gingembre,oignon nouveau,sauce soja
+ramen;m;nouilles de blé;en bouillon;poitrine de porc,œuf,miso
+gyoza;m;porc;saisi puis vapeur;pâte à raviolis,chou,vinaigre de riz
+udon;m;nouilles de blé;en bouillon;bouillon dashi,oignon nouveau,nori
+okonomiyaki;m;chou;à la poêle;œuf,poitrine de porc,katsuobushi
+sukiyaki/shabu shabu;m;bœuf;en bouillon;tofu,shiitaké,sauce soja
+soupe miso;m;tofu;en bouillon;miso,algue wakamé,bouillon dashi
+aubergine au miso/nasu dengaku;m;aubergine;laqué;miso,sésame grillé,gingembre
+gyudon;m;bœuf;mijoté;riz,oignon,sauce soja
+kimchi jjigae;n;poitrine de porc;mijoté;kimchi,tofu,gochujang
+bulgogi;n;bœuf;au gril;sauce soja,poire,sésame grillé
+japchae;n;nouilles de riz;au wok;bœuf,épinard,huile de sésame
+tteokbokki;n;riz;mijoté;gochujang,oignon nouveau,sésame grillé
+tacos/taco;o;bœuf haché,poulet;en galette;tortilla de maïs,oignon,citron vert
+fajitas/burrito/quesadilla;o;poulet,bœuf;au gril;tortilla de maïs,poivron,piment
+enchiladas;o;poulet;gratiné;tortilla de maïs,tomatillo,feta
+pozole;o;porc;en bouillon;maïs,radis,piment
+chiles rellenos/poivrons farcis;o;poivron;farci;bœuf haché,tomate,riz
+lomo saltado;p;bœuf;au wok;pomme de terre,tomate,sauce soja
+aji de gallina;p;poulet;mijoté;aji amarillo,noix,pain
+causa;p;pomme de terre;écrasé;aji amarillo,avocat,thon
+papa a la huancaína;p;pomme de terre;bouilli;aji amarillo,feta,olive
+empanadas/empanada;p;bœuf haché;au four;pâte brisée,olive,œuf
+jollof/riz jollof;q;riz;mijoté;sauce tomate,piment,oignon
+alloco;q;banane plantain;frit;piment,oignon,tomate
+ndolé;q;crevette,bœuf;mijoté;épinard,beurre de cacahuète,crevettes séchées
+soupe kandja/sauce gombo;q;gombo;mijoté;cabillaud,crevettes séchées,piment
+tibs;r;bœuf,agneau;à la poêle;niter kibbeh,oignon,berbéré
+shiro/misir wat;r;lentille,pois chiche;mijoté;berbéré,oignon,teff
+smørrebrød/smorrebrod;s;maquereau,saumon;sur pain;seigle,aneth,radis
+bortsch/borscht/borchtch;s;betterave;en soupe;chou,crème,aneth
+tentation de jansson/jansson;s;pomme de terre;gratiné;crème,anchois,oignon
+waterzooi;s;poulet,cabillaud;poché;crème,poireau,carotte
+po'boy;t;crevette;frit;pain,laitue,cornichon
+mac and cheese;t;pâtes;gratiné;comté,crème,panko
+étouffée/crevettes étouffée;t;crevette;à l'étouffée;sofrito créole,beurre,riz
+poulet jerk/jerk;t;poulet;au gril;piment,citron vert,thym
+poulet boucané;t;poulet;fumé;citron vert,thym,piment
+quiche lorraine;b;œuf;au four;pâte brisée,lard,crème
+croque-monsieur/croque-madame/croque monsieur;b;jambon;gratiné;pain,comté,beurre
+tartiflette;b;pomme de terre;gratiné;reblochon,lard,oignon
+raclette/raclette savoyarde;b;pomme de terre;fondu;fromage à raclette,cornichon,jambon
+fondue savoyarde/fondue au fromage;b;comté;fondu;vin blanc,pain,ail
+aligot;b;pomme de terre;filé;comté,crème,ail
+truffade;b;pomme de terre;à la poêle;comté,lard,ail
+pissaladière;c;oignon;au four;pâte à pizza,anchois,olive
+flammekueche/tarte flambée;b;oignon;au four;pâte à pizza,lard,crème
+salade niçoise/niçoise;c;thon;en salade;tomate,œuf,anchois
+salade lyonnaise;b;œuf;en salade;laitue,lard,vinaigre de xérès
+salade césar/césar;t;poulet;en salade;laitue,parmesan,anchois
+salade landaise/salade périgourdine;b;canard;en salade;laitue,noix,vinaigre de xérès
+céleri rémoulade;b;céleri-rave;cru;moutarde,aïoli,persil
+carottes râpées;b;carotte;cru;citron,persil,huile d'olive
+œufs mayonnaise/œufs mimosa/œuf mayo;b;œuf;dur;aïoli,ciboulette,anchois
+œufs cocotte/œuf cocotte;b;œuf;au bain-marie;crème,ciboulette,champignon
+œufs bénédicte;t;œuf;poché;hollandaise,jambon,pain
+omelette/omelette aux fines herbes;b;œuf;à la poêle;beurre,ciboulette,cerfeuil
+soufflé au fromage;a;œuf;au four;comté,lait,muscade
+gougères;b;comté;au four;œuf,beurre,lait
+escargots de bourgogne/beurre d'escargot;b;champignon;au four;beurre,ail,persil
+vol-au-vent/bouchée à la reine;a;poulet;poché;pâte feuilletée,crème,champignon
+vichyssoise/soupe poireau pomme de terre/soupe poireaux pommes de terre;a;poireau;mixé;pomme de terre,crème,ciboulette
+soupe au pistou;c;haricot blanc;en soupe;courgette,basilic,pomme de terre
+velouté de potimarron/soupe de potiron;b;potimarron;mixé;crème,muscade,marron
+purée/purée de pomme de terre;a;pomme de terre;écrasé;beurre,lait,muscade
+pommes sarladaises;b;pomme de terre;à la poêle;ail,persil,champignon
+petits pois à la française;a;petit pois;à l'étouffée;laitue,lard,beurre
+asperges sauce mousseline/asperges hollandaise;a;asperge;à l'eau;hollandaise,cerfeuil,citron
+artichauts barigoule/barigoule;c;artichaut;braisé;vin blanc,carotte,lard
+tian/tian provençal;c;courgette;au four;aubergine,tomate,thym
+gratin de courgettes;c;courgette;gratiné;crème,comté,ail
+champignons à la grecque;f;champignon;mariné;graines de coriandre,citron,vin blanc
+galette complète/galette bretonne;b;œuf;à la poêle;sarrasin,jambon,comté
+garbure;b;chou;mijoté;haricot blanc,canard,navet
+pain perdu;b*;œuf;à la poêle;pain,lait,vanille
+crème brûlée;a*;lait;cuit doucement;crème,vanille,sucre muscovado
+crème caramel/flan aux œufs;b*;lait;au bain-marie;œuf,caramel,vanille
+flan pâtissier/flan parisien;b*;lait;au four;pâte feuilletée,œuf,vanille
+île flottante/œufs à la neige;a*;œuf;poché;lait,caramel,amande
+riz au lait;b*;riz;mijoté;lait,vanille,caramel
+panna cotta;d*;lait;pris au froid;crème,vanille,framboise
+tiramisu;d*;œuf;pris au froid;mascarpone,café,grué de cacao
+mousse au chocolat;b*;chocolat noir;monté;œuf,crème
+moelleux au chocolat/fondant au chocolat/gâteau au chocolat;b*;chocolat noir;au four;beurre,œuf,sucre muscovado
+brownie;t*;chocolat noir;au four;beurre,noix,sucre muscovado
+forêt noire;s*;cerise;en gâteau;chocolat noir,crème,vanille
+profiteroles;a*;chocolat noir;en choux;lait,œuf,vanille
+opéra;a*;chocolat noir;en couches;café,amande,beurre
+paris-brest;a*;noisette;en choux;lait,œuf,beurre
+sachertorte/sacher;s*;abricot;en gâteau;chocolat noir,beurre,œuf
+tarte au citron/tarte au citron meringuée;a*;citron;au four;pâte brisée,œuf,beurre
+tarte aux pommes;b*;pomme;au four;pâte brisée,beurre,vanille
+tarte bourdaloue/tarte aux poires;a*;poire;au four;pâte brisée,amande,vanille
+tarte aux fraises/fraisier;a*;fraise;sur fond cuit;pâte brisée,vanille,lait
+clafoutis/clafoutis aux cerises;b*;cerise;au four;œuf,lait,vanille
+far breton;b*;pruneau;au four;œuf,lait,rhum
+crumble/crumble aux pommes;s*;pomme;au four;beurre,sucre muscovado,amande
+apfelstrudel/strudel;s*;pomme;en croûte;feuille de filo,cannelle,raisin
+gâteau aux carottes/carrot cake;t*;carotte;au four;cannelle,noix,mascarpone
+cheesecake;t*;framboise;au four;mascarpone,œuf,vanille
+pavlova;t*;fraise;en meringue;œuf,crème,mangue
+crêpes suzette/crêpe suzette;a*;orange;à la poêle;beurre,œuf,rhum
+mont-blanc/mont blanc;a*;marron;en vermicelles;crème,vanille,œuf
+baba au rhum/baba;a*;orange;imbibé;rhum,crème,pain
+galette des rois/frangipane/pithiviers;b*;amande;en croûte;pâte feuilletée,beurre,œuf
+financier/financiers;a*;amande;au four;beurre noisette,œuf,miel
+madeleine/madeleines;b*;citron;au four;beurre,œuf,miel
+poires au vin/poire au vin;b*;poire;poché;vin rouge,cannelle,orange
+banana split/banane flambée;t*;banane;flambé;rhum,vanille,chocolat noir
+salade de fruits;t*;mangue;cru;ananas,citron vert,menthe
+mango sticky rice/riz gluant à la mangue;k*;mangue;à la vapeur;riz,lait de coco,sésame grillé
+baklava;f*;pistache;au four;feuille de filo,miel,beurre
+mouhalabieh/mahalabia;g*;lait;pris au froid;fleur d'oranger,pistache,miel
+cornes de gazelle;h*;amande;en croûte;fleur d'oranger,cannelle,miel
+gulab jamun/kheer;j*;lait;mijoté;cardamome,eau de rose,pistache
+churros;e*;chocolat noir;frit;cannelle,œuf,sucre muscovado
+tres leches/dulce de leche;o*;lait;réduit;caramel,cannelle,crème`.split('\n');
+  // Familles de plats : mots ; héros par défaut ; cuisson ; âme ; puis héros et âme en version sucrée
+  const FORMES = `tarte tourte quiche;poireau;au four;pâte brisée,crème,œuf;pomme;pâte brisée,beurre
+gratin;chou-fleur;gratiné;crème,comté,muscade;pêche;amande,crème
+soupe veloute potage;potimarron;en soupe;oignon,crème,muscade;fraise;menthe,citron
+salade;tomate;en salade;laitue,vinaigre de xérès,échalote;orange;menthe,fleur d'oranger
+curry;poulet;mijoté;lait de coco,curcuma,gingembre;;
+risotto;champignon;mouillé peu à peu;riz,parmesan,vin blanc;;
+tajine tagine;agneau;à l'étouffée;cumin,citron confit,oignon;;
+couscous;carotte;à la vapeur;semoule,pois chiche,ras el hanout;;
+pizza;tomate;au four très chaud;pâte à pizza,sauce tomate,burrata;;
+burger sandwich;bœuf haché;en sandwich;pain,oignon,cornichon;;
+lasagne cannelloni;épinard;gratiné;pâtes,sauce tomate,parmesan;;
+pate spaghetti tagliatelle linguine macaroni;champignon;à l'eau;pâtes,parmesan,ail;;
+ravioli;champignon;poché;pâte à raviolis,parmesan,beurre noisette;;
+tartare carpaccio;bœuf;cru;câpres,citron,huile d'olive;fraise;basilic,citron
+brochette;poulet;au gril;citron,ail,oignon;ananas;miel,citron vert
+papillote;cabillaud;en papillote;fenouil,citron,thym;pomme;miel,vanille
+daube ragout civet;joue de bœuf;mijoté;vin rouge,carotte,oignon;;
+fricassee saute;poulet;sauté;champignon,crème,échalote;;
+beignet croquette friture;courgette;frit;panko,citron,persil;pomme;sucre muscovado,cannelle
+puree ecrase;céleri-rave;écrasé;beurre,crème,muscade;;
+souffle;œuf;au four;comté,lait,muscade;framboise;œuf,vanille
+terrine flan;carotte;au bain-marie;œuf,crème,muscade;lait;œuf,vanille
+parmentier;canard;gratiné;pomme de terre,beurre,comté;;
+crumble;courgette;au four;parmesan,panko,thym;pomme;beurre,sucre muscovado,amande
+clafoutis;tomate;au four;œuf,lait,basilic;cerise;œuf,lait,vanille
+crepe galette;champignon;à la poêle;sarrasin,œuf,comté;banane;œuf,lait,caramel
+gateau cake;olive;au four;œuf,pain,comté;chocolat noir;beurre,œuf,sucre muscovado
+compote;pomme;compoté;vanille,citron;pomme;vanille,citron
+mousse;saumon;monté;crème,citron,aneth;chocolat noir;œuf,crème
+wok;poulet;au wok;sauce soja,gingembre,oignon nouveau;;
+rizotto pilaf paella;crevette;en plat large;riz,safran,tomate;;
+blanquette;poulet;pochée à blanc;crème,champignon,citron;;`.split('\n').map(l => { const [m, h, cuit, ame, hs, as] = l.split(';'); return { mots: m.split(' '), h, cuit, ame: ame.split(','), hs, as: as ? as.split(',') : null }; });
 
   // Bases : la grammaire commune. Titre | famille | texte
   const BASES = [
@@ -432,5 +782,9 @@ colombo de poulet/colombo de porc;t;poulet,porc;mijoté;curry colombo,citron ver
     const [noms, cat, roles, ar, go, cer, sai, fl] = l.split('|'), n = noms.split('/');
     return { nom: n[0], alias: n, cat, roles, ar: vec(ar), go: vec(go), cer, sai: sai || '1234', fl: fl || '' };
   });
-  root.SAVOIR = { FAMILLES, GOUTS, ALLERGENES, INGREDIENTS, CERVEAUX, BASES, CLASSIQUES };
+  root.SAVOIR = { FAMILLES, GOUTS, ALLERGENES, INGREDIENTS, CERVEAUX, BASES, FORMES, CLASSIQUES: CLASSIQUES.map(l => {
+    const vrai = n => (INGREDIENTS.find(i => i.nom === n) || INGREDIENTS.find(i => i.alias.includes(n)) || { nom: n }).nom;
+    const [n, c, h, cuit, ame, garde] = l.split(';'), a = n.split('/'), s = ame.split(',').map(vrai), d = s.slice(0, -1).join(', ') + ' et ' + s[s.length - 1];
+    return { nom: a[0], alias: a, c: c[0], dessert: c[1] === '*' || undefined, h: h.split(',').map(vrai), cuit, ame: s, garde: garde || `Ses repères : ${d}.` };
+  }) };
 })(typeof window === 'undefined' ? globalThis : window);

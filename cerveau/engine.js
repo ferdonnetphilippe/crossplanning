@@ -1,7 +1,7 @@
 // La Tronche : le moteur. Aucun serveur, aucune dépendance.
 // Vingt cerveaux proposent, votent, puis apprennent de ce que la personne a goûté.
 (function (root) {
-  const { INGREDIENTS, CLASSIQUES, CERVEAUX, FAMILLES, GOUTS, ALLERGENES } = root.SAVOIR;
+  const { INGREDIENTS, CLASSIQUES, FORMES, CERVEAUX, FAMILLES, GOUTS, ALLERGENES } = root.SAVOIR;
   const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m).join(' ') + ' ';
   const borne = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -9,13 +9,14 @@
   const moy = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
   const cle = (a, b) => a < b ? a + '×' + b : b + '×' + a;
   const alea = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const VIANDES = ['boeuf', 'braise', 'agneau', 'porc', 'volaille', 'canard'], MER = ['poisson', 'mer'];
+  const VIANDES = ['boeuf', 'braise', 'agneau', 'porc', 'volaille', 'canard', 'hache'], MER = ['poisson', 'mer'];
   const de = n => /^[aeiouyéèêœ]/i.test(n) ? 'd\'' + n : 'de ' + n;
   // Natures d'ingrédients que la personne peut aimer ou fuir en bloc
   const NATURES = ['herbe', 'epice', 'alliace', 'condiment', 'noix', 'fruit', 'laitage', 'charcut', 'fromage'];
+  const DOUX = ['fruit', 'chocolat', 'lait'];
   const TRAITS = ['pont', 'contraste', 'équilibre', 'saison', 'tradition', 'audace'];
 
-  const neuf = () => ({ v: 1, w: {}, foi: {}, syn: {}, palais: {}, appris: [], carnet: [], age: 0, nuits: 0, reve: null, dernierSommeil: 0 });
+  const neuf = () => ({ v: 1, w: {}, foi: {}, syn: {}, palais: {}, appris: [], plats: [], carnet: [], age: 0, nuits: 0, reve: null, dernierSommeil: 0 });
   const saisonDe = d => [4, 4, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4][d.getMonth()];
 
   function pont(a, b) {           // cosinus entre profils aromatiques, 0 à 1
@@ -30,6 +31,7 @@
     constructor(m) { this.m = Object.assign(neuf(), m || {}); }
     get tous() { return INGREDIENTS.concat(this.m.appris); }
     trouve(nom) { return this.tous.find(i => i.nom === nom); }
+    get classiques() { return CLASSIQUES.concat(this.m.plats); }
     poids(c) { return this.m.w[c.id] || c.w; }
     foi(c) { return this.m.foi[c.id] ?? 1; }
     syn(a, b) { return this.m.syn[cle(a.nom, b.nom)] || 0; }
@@ -39,14 +41,22 @@
       let t = norm(texte); const vus = [], l = [];
       // un classique cité par son nom passe avant ses ingrédients
       let classique = null, d = 0, n = 0;
-      CLASSIQUES.forEach(c => c.alias.forEach(a => { const x = norm(a), p = t.indexOf(x); if (p >= 0 && x.length > n) { classique = c; d = p; n = x.length; } }));
+      this.classiques.forEach(c => c.alias.forEach(a => { const x = norm(a), p = t.indexOf(x); if (p >= 0 && x.length > n) { classique = c; d = p; n = x.length; } }));
       this.tous.forEach(i => i.alias.forEach(a => l.push([norm(a), i])));
       l.sort((a, b) => b[0].length - a[0].length);
       for (const [a, i] of l) { const p = t.indexOf(a); if (p >= 0) { if (!vus.some(v => v.i === i)) vus.push({ i, p, fin: p + a.length }); t = t.slice(0, p) + ' ' + '#'.repeat(a.length - 2) + ' ' + t.slice(p + a.length); } }
       if (classique) { for (let k = vus.length; k--;) if (vus[k].p >= d && vus[k].fin <= d + n) vus.splice(k, 1); t = t.slice(0, d) + ' ' + t.slice(d + n - 1); }
       vus.sort((a, b) => a.p - b.p);
-      const vides = new Set('avec sans pour une les des aux dans sur plat recette idee envie faire cuisine cuisiner veux voudrai voudrais manger soir midi chose quelque frai fraiche grille roti dessert personne reste j ai et ou un de du la le l d a au en je mon ma mes frigo aujourd hui base de quoi que tout tres peu bon bonne menu entree revu revue revisite revisitee version moderne nouvelle nouveau nouveaute classique facon quelle est ce comment moi invente cree vegetarien vegan piece'.split(' '));
+      const vides = new Set('avec sans pour une les des aux dans sur plat recette idee envie faire cuisine cuisiner veux voudrai voudrais manger soir midi chose quelque frai fraiche grille roti dessert personne reste j ai et ou un de du la le l d a au en je mon ma mes frigo aujourd hui base de quoi que tout tres peu bon bonne menu entree reinvente reinventee orne garni garnie tarte tourte quiche gratin soupe veloute potage salade curry risotto tajine tagine couscous pizza burger sandwich lasagne cannelloni pate spaghetti tagliatelle linguine macaroni couscou ravioli tartare carpaccio brochette papillote daube ragout civet fricassee saute beignet croquette friture puree ecrase souffle terrine flan parmentier crumble clafoutis crepe galette gateau cake compote mousse wok rizotto pilaf paella blanquette sucree revu revue revisite revisitee version moderne nouvelle nouveau nouveaute classique facon quelle est ce comment moi invente cree vegetarien vegan piece'.split(' '));
       const inconnus = t.split(' ').filter(m => m.length > 3 && !m.includes('#') && !vides.has(m) && !/^\d/.test(m));
+      // sinon, une famille de plats (tarte, gratin, curry…) avec les ingrédients cités
+      const mots = norm(texte).trim().split(' '), f = !classique && FORMES.find(f => f.mots.some(m => mots.slice(0, 2).includes(norm(m).trim())));
+      if (f) {
+        const l = vus.map(v => v.i), chef = l.filter(i => i.roles.includes('H') && !f.ame.includes(i.nom)), sucre = !!f.as && (/\b(dessert|sucre|sucree)\b/.test(norm(texte)) || (chef.length > 0 && chef.every(i => DOUX.includes(i.cat))));
+        const h = chef[0] || this.trouve(sucre ? f.hs : f.h), ame = (sucre ? f.as : f.ame).filter(n => n !== h.nom);
+        classique = { nom: texte.trim().replace(/\s+(revue?s?|revisitée?s?|réinventée?s?)$/i, '').slice(0, 80), alias: [], c: null, h: [h.nom], cuit: f.cuit, ame, dessert: sucre, forme: true, garde: `L'esprit du plat : ${[h.nom, ...ame].join(', ')}.` };
+        for (let k = vus.length; k--;) if (vus[k].i === h) vus.splice(k, 1);
+      }
       const brut = texte.split(/[^\p{L}]+/u);
       return { trouves: vus.map(v => v.i), inconnus: [...new Set(inconnus)].slice(0, 4).map(m => brut.find(b => norm(b).trim() === m) || m), classique, dessert: /\b(dessert|gouter|sucre)\b/.test(norm(texte)) };
     }
@@ -127,15 +137,19 @@
       const RELAIS = { crème: 'lait de coco', beurre: 'huile d\'olive', 'beurre noisette': 'huile d\'olive', lard: 'champignon', yaourt: 'tahini', 'nuoc-mâm': 'sauce soja', 'vin rouge': 'vinaigre balsamique', 'vin blanc': 'verjus', miel: 'sirop d\'érable', 'jus de viande': 'champignon', 'fumet de poisson': 'fenouil' };
       const H = cl.h.map(n => this.trouve(n)), ok = H.filter(i => this.permis(i, o)), change = [], perdus = [];
       let h = ok.length > 1 && r() < .5 ? ok[1] : ok[0];
-      const voulu = plus.find(i => VIANDES.concat(MER, 'tofu').includes(i.cat));
+      const voulu = !cl.forme && plus.find(i => VIANDES.concat(MER, 'tofu').includes(i.cat));
       if (voulu && voulu !== H[0]) { h = voulu; change.push(`${h.nom} au lieu de ${H[0].nom}`); }
-      else if (!h) { h = ['céleri-rave', 'champignon', 'chou-fleur'].map(n => this.trouve(n)).filter(i => !cl.ame.includes(i.nom))[Math.floor(r() * 2)]; change.push(`${h.nom} à la place de ${H[0].nom}`); }
+      else if (!h) { h = (o.dessert ? ['poire', 'mangue', 'pomme'] : ['céleri-rave', 'champignon', 'chou-fleur']).map(n => this.trouve(n)).filter(i => !cl.ame.includes(i.nom) && this.permis(i, o))[Math.floor(r() * 2)]; change.push(`${h.nom} à la place de ${H[0].nom}`); }
       else if (h !== H[0]) change.push(`${h.nom} au lieu de ${H[0].nom}`);
       const ame = [];
       for (const n of cl.ame) { let i = this.trouve(n); if (!this.permis(i, o)) { const s = RELAIS[n] && this.trouve(RELAIS[n]); if (s && this.permis(s, o)) { change.push(`${s.nom} à la place de ${n}`); i = s; } else { perdus.push(n); continue; } } if (i !== h && !ame.includes(i)) ame.push(i); }
       const p = this.propose(c, h, [h, ...ame, ...plus.filter(i => i !== h && !ame.includes(i))], o, r);
       const T = root.CUISSON.pour(h, o.dessert), t = T.filter(x => c.tech.includes(x)); if (t.length) p.tech = t[Math.floor(r() * t.length)];
-      change.push(`cuisson ${root.CUISSON.titre[p.tech]} (d'origine : ${cl.cuit})`);
+      // une tarte reste au four, une soupe reste une soupe : la forme fait partie de l'âme
+      const four = /gratin|en croûte|fond cuit/.test(cl.cuit) || ame.some(i => i.cat === 'pate') && !/frit|vapeur|poché/.test(cl.cuit) || (cl.forme && /au four/.test(cl.cuit)), soupe = /soupe|bouillon|mixé/.test(cl.cuit) && !/cru/.test(cl.cuit);
+      const garde = ['chocolat', 'lait', 'acide', 'noix'].includes(h.cat) ? null : four ? 'four' : soupe && !o.dessert ? 'soupe' : null;
+      if (garde) { p.tech = garde; p.verrou = true; change.push(garde === 'four' ? 'la forme reste, l\'accord change' : 'le bouillon reste, l\'accord change'); }
+      else change.push(`cuisson ${root.CUISSON.titre[p.tech]} (d'origine : ${cl.cuit})`);
       const neufs = p.partenaires.filter(i => !ame.includes(i)); if (neufs.length) change.push('on ajoute ' + neufs.map(i => i.nom).join(', '));
       p.classique = { nom: cl.nom, garde: perdus.length ? `${cl.garde} Votre régime retire : ${perdus.join(', ')}.` : cl.garde, change }; p.ame = ame; return p;
     }
@@ -146,8 +160,8 @@
       const r = alea(o.graine), lu = typeof demande === 'string' ? this.lire(demande) : { trouves: demande, inconnus: [] };
       const refuses = lu.trouves.filter(i => !this.permis(i, o)); const dispo = lu.trouves.filter(i => this.permis(i, o));
       const ordre = ['boeuf', 'braise', 'agneau', 'porc', 'volaille', 'canard', 'poisson', 'mer', 'tofu', 'fromage', 'oeuf'];
-      o.dessert = o.dessert ?? (lu.dessert || (lu.classique && this.trouve(lu.classique.h[0]).cat === 'fruit') ||  (dispo.length > 0 && dispo.every(i => i.roles.includes('D')) && dispo.some(i => i.cat === 'fruit')));
-      const peut = i => i.roles.includes('H') && (o.dessert ? i.cat === 'fruit' : true);
+      o.dessert = o.dessert ?? (lu.dessert || (lu.classique && (lu.classique.dessert ?? DOUX.includes(this.trouve(lu.classique.h[0]).cat))) ||  (dispo.length > 0 && dispo.every(i => i.roles.includes('D')) && dispo.some(i => DOUX.includes(i.cat))));
+      const peut = i => i.roles.includes('H') && (o.dessert ? DOUX.includes(i.cat) : !['chocolat', 'lait'].includes(i.cat));
       let h = o.dessert ? dispo.find(peut) : dispo.filter(peut).sort((a, b) => ((ordre.indexOf(a.cat) + 99) % 99) - ((ordre.indexOf(b.cat) + 99) % 99))[0];
       const cerveaux = o.cerveau ? CERVEAUX.filter(c => c.id === o.cerveau) : CERVEAUX;
       const cl = lu.classique, tour = () => cerveaux.map(c => {
@@ -168,10 +182,12 @@
       props.forEach(p => vues.set(signe(p), p)); for (let n = 1, N = o.tours || (cerveaux.length > 1 ? 16 : 120); n < N; n++) tour().forEach(p => { if (!vues.has(signe(p))) vues.set(signe(p), p); });
       const bassin = [...vues.values()], notes = bassin.map(p => p.note).sort((a, b) => a - b);
       const rang = p => { let a = 0, b = notes.length; while (a < b) { const m = a + b >> 1; notes[m] < p.note ? a = m + 1 : b = m; } return a / notes.length; };
-      bassin.forEach(p => { p.rang = rang(p); });
+      bassin.concat(props).forEach(p => { p.rang = rang(p); });
       const hauts = bassin.filter(p => p.rang >= .9), faute = o.exigeant && !hauts.length && bassin.length > 0;
       const liste = !o.exigeant ? ordonne(props) : faute ? [bassin.reduce((a, b) => b.note > a.note ? b : a)] : ordonne(hauts), choix = [], pris = new Set(dispo.concat(cl ? cl.ame.map(n => this.trouve(n)) : []));
-      for (const p of liste) { if (choix.length === 3) break; if (choix.every(q => (cerveaux.length === 1 || q.cerveau !== p.cerveau) && (!cl || cerveaux.length === 1 || q.tech !== p.tech || q.heros !== p.heros) && q.partenaires.filter(x => p.partenaires.includes(x) && !pris.has(x)).length < (cl ? 2 : 3))) choix.push(p); }
+      for (const p of liste) { if (choix.length === 3) break; if (choix.every(q => (cerveaux.length === 1 || q.cerveau !== p.cerveau) && (!cl || cerveaux.length === 1 || p.verrou || q.tech !== p.tech || q.heros !== p.heros) && q.partenaires.filter(x => p.partenaires.includes(x) && !pris.has(x)).length < (cl ? 2 : 3))) choix.push(p); }
+      // s'il manque des versions, on accepte la même cuisson, jamais le même cerveau ni le même accord
+      for (const p of liste) { if (choix.length === 3) break; if (!choix.includes(p) && choix.every(q => signe(q) !== signe(p) && (cerveaux.length === 1 || q.cerveau !== p.cerveau) && q.partenaires.filter(x => p.partenaires.includes(x) && !pris.has(x)).length < 3)) choix.push(p); }
       return { lu, refuses, plats: choix.map(p => this.habille(p)), o, tous: bassin.length, faute };
     }
 
@@ -242,6 +258,16 @@
       }
       return best;
     }
+    // Apprendre un plat inconnu : son nom et ce qui le fait. Le premier ingrédient principal devient le héros.
+    apprendrePlat({ nom, texte, cuit = '' }) {
+      nom = String(nom).trim().slice(0, 60); const cle = norm(nom).trim(); if (cle.length < 3) return { erreur: 'Il me faut un nom.' };
+      if (this.classiques.some(c => c.alias.some(a => norm(a).trim() === cle))) return { erreur: 'Je connais déjà ce plat.' };
+      const l = []; for (const mot of String(texte).split(/[,;\n]+/)) for (const i of this.lire(mot).trouves) if (!l.includes(i)) l.push(i);
+      const h = l.find(i => VIANDES.concat(MER, 'tofu').includes(i.cat)) || l.find(i => i.roles.includes('H')); if (!h) return { erreur: 'Il me faut au moins un ingrédient principal que je connais.' };
+      const ame = l.filter(i => i !== h).slice(0, 4).map(i => i.nom); if (!ame.length) return { erreur: 'Il me faut au moins deux ingrédients que je connais.' };
+      const p = { nom, alias: [nom], c: null, h: [h.nom], cuit: String(cuit).trim().slice(0, 60) || 'la vôtre', ame, dessert: DOUX.includes(h.cat) && l.every(i => i.roles.includes('D') || i.cat === 'pate' || i.cat === 'oeuf'), garde: `Vous l'avez dit : ${[h.nom, ...ame].join(', ')}.` };
+      this.m.plats.push(p); return { plat: p };
+    }
     apprendre({ nom, cat, ar, go, al }) {
       nom = nom.trim().toLowerCase().slice(0, 40); if (!nom || this.trouve(nom)) return null;
       const R = { legume: 'HG', fruit: 'HGD', epice: 'P', herbe: 'P', acide: 'A', sauce: 'L', noix: 'K', poisson: 'H', boeuf: 'H' }[cat]; if (!R) return null;
@@ -257,6 +283,7 @@
       for (const c of Array.isArray(m.carnet) ? m.carnet.slice(0, 200) : []) if (num(c.y, 0, 1) && ids.includes(c.c)) n.carnet.push({ t: +c.t || 0, nom: String(c.nom).slice(0, 300), y: c.y, mot: String(c.mot || '').slice(0, 300), c: c.c });
       const T = new Tronche(n), prof = (o, D) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => k in D && num(v, 1, 3)));
       for (const a of Array.isArray(m.appris) ? m.appris.slice(0, 200) : []) if (a && typeof a.nom === 'string') T.apprendre({ nom: a.nom, cat: a.cat, ar: prof(a.ar, FAMILLES), go: prof(a.go, GOUTS), al: a.fl });
+      for (const a of Array.isArray(m.plats) ? m.plats.slice(0, 300) : []) if (a && typeof a.nom === 'string' && Array.isArray(a.h) && Array.isArray(a.ame)) T.apprendrePlat({ nom: a.nom, texte: [...a.h, ...a.ame].join(','), cuit: a.cuit === 'la vôtre' ? '' : a.cuit });
       n.age = num(m.age, 0, 1e6) ? m.age : n.carnet.length; n.nuits = num(m.nuits, 0, 1e6) ? m.nuits : 0; n.dernierSommeil = +m.dernierSommeil || 0;
       T.m = n; if (n.nuits) n.reve = T.rever(n.dernierSommeil); return T;
     }

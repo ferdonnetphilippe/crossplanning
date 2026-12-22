@@ -27,7 +27,11 @@
   const REG = ['végétarien', 'végan', 'sans porc', 'sans alcool', 'sans gluten', 'sans lait', 'sans œuf', 'sans fruits à coque', 'sans arachide', 'sans crustacés', 'sans poisson', 'sans soja', 'sans sésame'];
   $('regimes').innerHTML = REG.map((r, i) => `<label class="puce"><input type="checkbox" id="reg${i}" value="${r}"><span>${maj(r)}</span></label>`).join('');
   $('qui').insertAdjacentHTML('beforeend', CERVEAUX.map(c => `<option value="${c.id}">${c.nom} · ${c.ecole}</option>`).join(''));
-  $('cla').insertAdjacentHTML('beforeend', [...CLASSIQUES].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map(c => `<option>${esc(maj(c.nom))}</option>`).join(''));
+  function listeClassiques() {
+    const g = CERVEAUX.map(c => [c.ecole, CLASSIQUES.filter(x => x.c === c.id)]); if (T.m.plats.length) g.unshift(['Vos plats', T.m.plats]);
+    $('cla').innerHTML = `<option value="">Choisir parmi ${CLASSIQUES.length + T.m.plats.length}</option>` + g.map(([n, l]) => `<optgroup label="${esc(n)}">${[...l].sort((x, y) => x.nom.localeCompare(y.nom, 'fr')).map(c => `<option>${esc(maj(c.nom))}</option>`).join('')}</optgroup>`).join('');
+  }
+  listeClassiques();
   const reglages = () => ({ x: $('exi').checked, q: $('q').value, a: +document.querySelector('[name=aud]:checked').value, r: REG.filter((_, i) => $('reg' + i).checked), s: +$('sai').value, c: $('qui').value });
   const souvient = () => ecris(CLE + '.saisie', JSON.stringify(reglages()));
   try { const s = JSON.parse(lis(CLE + '.saisie')); $('q').value = s.q; $('aud' + s.a).checked = true; REG.forEach((r, i) => $('reg' + i).checked = s.r.includes(r)); $('sai').value = s.s; $('qui').value = s.c; $('exi').checked = !!s.x; } catch { $('q').value = 'potimarron, champignon'; }
@@ -37,11 +41,14 @@
     const o = { regimes: s.r, audace: s.a, cerveau: s.c || null, exigeant: s.x, graine }; if (s.s) o.saison = s.s;
     der = T.reflechir(s.q, o); actif = der.plats[0]; dessine(actif); plats();
     const m = [];
-    if (der.lu.inconnus.length) m.push(`Je ne connais pas « ${der.lu.inconnus.join(' », « ')} ». Apprenez-le-moi dans Mémoire.`);
+    if (der.lu.inconnus.length) m.push(`Je ne connais pas « ${der.lu.inconnus.join(' », « ')} ».`);
     if (der.refuses.length) m.push(`J'ai écarté ${der.refuses.map(i => i.nom).join(', ')} : votre régime l'exclut.`);
     if (der.faute) m.push('Rien n\'atteint 90 % ici, il y a trop peu d\'idées possibles. Voici la meilleure.');
-    m.push(der.plats.length ? `${der.lu.classique ? maj(der.lu.classique.nom) + ', revue par le conseil. ' : ''}${der.tous} idées comparées. ${actif.cerveau.nom} l'emporte : « ${actif.cerveau.devise} »` : 'Rien ne convient avec ces contraintes. Retirez un ingrédient ou un régime.');
+    m.push(der.plats.length ? `${der.lu.classique ? maj(der.lu.classique.nom) + ' : la version du conseil. ' : ''}${der.tous} idées comparées. ${actif.cerveau.nom} l'emporte : « ${actif.cerveau.devise} »` : 'Rien ne convient avec ces contraintes. Retirez un ingrédient ou un régime.');
     $('dit').textContent = m.join(' ');
+    // Un mot inconnu : c'est peut-être un plat à apprendre
+    const inc = der.lu.inconnus.length > 0; $('ens').hidden = !inc;
+    if (inc) { $('ent').textContent = `Je ne connais pas encore « ${s.q.trim()} »`; $('enn').value = s.q.trim(); $('eni').value = der.lu.trouves.map(i => i.nom).join(', '); $('ene').textContent = ''; }
   }
   function plats() {
     $('plats').innerHTML = der.plats.map((p, n) => `<article class="plat" data-n="${n}"><header><p class="doux">${esc(p.cerveau.nom)}, ${esc(p.cerveau.ecole)} · bat ${Math.min(99, Math.floor(p.rang * 100))} % des idées comparées</p><h2>${p.classique ? esc(maj(p.classique.nom)) + ', version ' + esc(p.cerveau.nom) : esc(p.nom)}</h2>${p.classique ? `<p>${esc(p.nom)}</p>` : ''}</header>
@@ -59,6 +66,9 @@
   });
   const lance = g => { if (location.hash && location.hash !== '#creer') location.hash = 'creer'; $('cerv').classList.add('pense'); setTimeout(() => { $('cerv').classList.remove('pense'); pense(g); if (innerWidth < 760) $('plats').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 450); };
   $('f').addEventListener('submit', e => { e.preventDefault(); lance(Date.now()); }); $('enc').addEventListener('click', () => lance(Date.now()));
+  $('ens').addEventListener('submit', e => { e.preventDefault(); const r = T.apprendrePlat({ nom: $('enn').value, texte: $('eni').value, cuit: $('enc2').value });
+    if (r.erreur) { $('ene').textContent = r.erreur; return; } garde(); listeClassiques(); $('enc2').value = ''; $('q').value = r.plat.nom; lance(Date.now()); });
+  $('has').addEventListener('click', () => { const l = T.classiques; $('q').value = maj(l[Math.floor(Math.random() * l.length)].nom); lance(Date.now()); });
   $('f').addEventListener('input', souvient);
   $('cla').addEventListener('change', () => { if ($('cla').value) { $('q').value = $('cla').value; $('cla').value = ''; lance(Date.now()); } });
 
@@ -89,13 +99,13 @@
 <div class="pile"><h3>Liens les plus forts</h3>${l.length ? `<ul class="mem">${li(l.filter(x => x[1] > 0).slice(0, 8))}</ul>` : '<p class="doux">Aucun pour l\'instant.</p>'}</div>
 <div class="pile"><h3>Liens rejetés</h3>${l.some(x => x[1] < 0) ? `<ul class="mem">${li(l.filter(x => x[1] < 0).slice(-8).reverse())}</ul>` : '<p class="doux">Aucun pour l\'instant.</p>'}</div>
 <div class="pile"><h3>Carnet</h3>${m.carnet.length ? `<ul class="mem">${m.carnet.slice(0, 20).map(c => `<li><span>${esc(c.nom)}${c.mot ? ` <span class="doux">« ${esc(c.mot)} »</span>` : ''}</span><b>${c.y === 1 ? 'Délicieux' : c.y ? 'Correct' : 'Raté'}<br><span class="doux">${new Date(c.t).toLocaleDateString('fr-FR')}</span></b></li>`).join('')}</ul>` : '<p class="doux">Vide.</p>'}</div>
-<form class="pile" id="app"><h3>Lui apprendre un ingrédient</h3><label class="b">Nom<input id="an" maxlength="40" required></label><label class="b">Nature<select id="ac"><option value="legume">Légume</option><option value="fruit">Fruit</option><option value="herbe">Herbe</option><option value="epice">Épice</option><option value="acide">Acide</option><option value="sauce">Sauce</option><option value="noix">Croquant</option><option value="poisson">Poisson</option><option value="boeuf">Viande à saisir</option></select></label><p>Ce qu'il sent</p><div class="rang">${chip('ar', FAMILLES)}</div><p>Son goût</p><div class="rang">${chip('go', GOUTS)}</div><p>Allergènes</p><div class="rang">${chip('al', ALLERGENES)}</div><div class="rang"><button class="fort">Apprendre</button></div>${m.appris.length ? `<p class="doux">Déjà appris : ${esc(m.appris.map(i => i.nom).join(', '))}.</p>` : ''}</form>
+<form class="pile" id="app"><h3>Lui apprendre un ingrédient</h3><label class="b">Nom<input id="an" maxlength="40" required></label><label class="b">Nature<select id="ac"><option value="legume">Légume</option><option value="fruit">Fruit</option><option value="herbe">Herbe</option><option value="epice">Épice</option><option value="acide">Acide</option><option value="sauce">Sauce</option><option value="noix">Croquant</option><option value="poisson">Poisson</option><option value="boeuf">Viande à saisir</option></select></label><p>Ce qu'il sent</p><div class="rang">${chip('ar', FAMILLES)}</div><p>Son goût</p><div class="rang">${chip('go', GOUTS)}</div><p>Allergènes</p><div class="rang">${chip('al', ALLERGENES)}</div><div class="rang"><button class="fort">Apprendre</button></div>${m.appris.length ? `<p class="doux">Déjà appris : ${esc(m.appris.map(i => i.nom).join(', '))}.</p>` : ''}${m.plats.length ? `<p class="doux">Plats appris : ${esc(m.plats.map(i => i.nom).join(', '))}.</p>` : ''}</form>
 <div class="pile"><h3>Emporter ce cerveau</h3><p>Copiez sa mémoire pour la garder ou la passer à un autre appareil.</p><div class="rang"><button id="cop">Copier la mémoire</button></div><label class="b">Coller une mémoire<textarea id="col" rows="3"></textarea></label><div class="rang"><button id="imp">Remplacer par celle-ci</button><button id="raz">Tout oublier</button></div></div></div>`;
     $('app').addEventListener('submit', e => { e.preventDefault(); const pr = (n, o) => Object.fromEntries(Object.keys(o).filter(k => $(n + k).checked).map(k => [k, 2]));
       const nom = $('an').value, i = T.apprendre({ nom, cat: $('ac').value, ar: pr('ar', FAMILLES), go: pr('go', GOUTS), al: Object.keys(ALLERGENES).filter(k => $('al' + k).checked).join('') }); if (i) garde(); memoire(i ? `« ${i.nom} » est appris. Les vingt cerveaux peuvent s'en servir.` : `« ${nom} » existe déjà.`); });
     $('cop').addEventListener('click', async () => { const t = JSON.stringify(T.m); try { await navigator.clipboard.writeText(t); $('cop').textContent = 'Copiée'; } catch { $('col').value = t; $('col').select(); } });
-    $('imp').addEventListener('click', () => { try { const n = Tronche.charger($('col').value); T = n; garde(); dessine(actif); memoire('Mémoire remplacée.'); } catch { memoire('Ce texte n\'est pas une mémoire de La Tronche. Rien n\'a changé.'); } });
-    $('raz').addEventListener('click', e => { if (e.target.dataset.ok) { T = new Tronche(); garde(); dessine(actif); memoire('Tout est oublié.'); } else { e.target.dataset.ok = 1; e.target.textContent = 'Confirmer : tout effacer'; } });
+    $('imp').addEventListener('click', () => { try { const n = Tronche.charger($('col').value); T = n; garde(); listeClassiques(); dessine(actif); memoire('Mémoire remplacée.'); } catch { memoire('Ce texte n\'est pas une mémoire de La Tronche. Rien n\'a changé.'); } });
+    $('raz').addEventListener('click', e => { if (e.target.dataset.ok) { T = new Tronche(); garde(); listeClassiques(); dessine(actif); memoire('Tout est oublié.'); } else { e.target.dataset.ok = 1; e.target.textContent = 'Confirmer : tout effacer'; } });
     $('revb')?.addEventListener('click', () => { $('q').value = r.a + ', ' + r.b; $('qui').value = ''; lance(Date.now()); });
   }
   function route() {
