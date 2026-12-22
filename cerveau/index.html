@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La Tronche</title>
+<meta name="claude:search" content="Application de cuisine gratuite en forme de cerveau : vingt cerveaux imaginaires, un par grande cuisine du monde, proposent des plats à partir des ingrédients saisis, votent, se contredisent, puis apprennent des dégustations notées. On peut aussi leur faire réinterpréter un plat classique. Générateur de recettes et d'accords, carnet de goût. Grand cerveau aubergine sur fond safran.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vingt cerveaux de cuisiniers débattent de votre frigo. Gratuit, sans compte, et qui apprend votre palais.">
+<meta name="theme-color" content="#f6b91a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--saf:light-dark(#f6b91a,#3a1230);--sur:light-dark(#2c0f27,#ffe9b8);--bg:light-dark(#fff,#1d0a19);--ink:light-dark(#2c0f27,#f8e9ef);--doux:light-dark(#6d5068,#c9aac1);--trait:light-dark(#e5d9e2,#4b2a44);--champ:light-dark(#fff,#2a1024);--aub:light-dark(#4a1942,#6b2b60);--pli:light-dark(#7a3a70,#94508a);--tom:light-dark(#c9260f,#ff7a5c);--surtom:light-dark(#fff,#2c0f27);--pale:light-dark(#fdf1d0,#321329)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.haut{background:var(--saf);color:var(--sur)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px}
+nav a{color:inherit;text-decoration:none;padding:10px clamp(9px,2.6vw,14px);border-radius:99px;font-weight:650;min-height:44px}
+nav a[aria-current]{background:var(--sur);color:var(--saf)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:99px;border:2px solid currentColor;background:none;padding:8px 18px;font-weight:650}
+.fort{background:var(--tom);border-color:var(--tom);color:var(--surtom)}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:48px;border:2px solid var(--trait);border-radius:14px;background:var(--champ);color:var(--ink);padding:10px 14px;font-size:16px}
+.haut input,.haut select{border-color:var(--sur)}
+:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,48px);align-items:center}
+.pile{display:grid;gap:14px;align-content:start}.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label.b{font-weight:650;display:grid;gap:6px}
+.puce{display:inline-flex}.puce input{position:absolute;opacity:0}.puce span{border:2px solid currentColor;border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer}
+.puce input:checked+span{background:var(--sur);color:var(--saf);border-color:var(--sur)}.puce input:focus-visible+span{outline:3px solid var(--tom);outline-offset:2px}
+summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";font-size:22px;width:24px}details[open]>summary::before{content:"\2212"}
+#cerv{width:100%;display:block;overflow:visible}#cerv g[role=button]{cursor:pointer}
+#cerv g[role=button]:focus-visible{outline:none}#cerv g[role=button]:focus-visible circle{stroke:var(--tom);stroke-width:4}
+.n{transition:r .4s,fill .4s}#dit{min-height:3.2em}
+.pense .n{animation:p .5s infinite alternate}@keyframes p{to{fill:#fff}}
+.plat{border-top:3px solid var(--ink);padding-block:26px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(20px,4vw,56px)}
+.plat>header{grid-column:1/-1;display:grid;gap:8px}
+.doux{color:var(--doux)}
+.ing li,.mem li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--trait)}.ing b,.mem b{font-weight:650;text-align:end;flex:none}
+.et li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0}.et b{color:var(--tom)}
+.dit{background:var(--pale);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.vote{display:grid;gap:10px;grid-column:1/-1;border-top:1px solid var(--trait);padding-top:16px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px clamp(20px,3vw,40px)}
+.gr article{border-top:3px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
+.bar{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:8px;border-radius:9px;background:var(--trait)}.bar i i{background:var(--tom)}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px clamp(24px,5vw,64px)}
+.gros{font:400 44px/1 Caprasimo,Georgia,serif}footer{font-size:14px}
+@media(max-width:760px){.acc,.plat{grid-template-columns:minmax(0,1fr)}.acc svg{max-width:270px;margin:auto}.et li{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band haut"><div class="in">
+<nav aria-label="Sections"><a href="#creer">Créer</a><a href="#cerveaux">Cerveaux</a><a href="#savoir">Savoir</a><a href="#memoire">Mémoire</a></nav>
+<div class="acc">
+<div class="pile"><svg id="cerv" viewBox="0 0 420 330" role="group" aria-label="Le cerveau et ses vingt cuisiniers"></svg></div>
+<form id="f" class="pile"><h1>La Tronche</h1>
+<p>Vingt cerveaux de cuisiniers débattent de ce que vous avez sous la main. Goûtez, dites ce que vous en pensez : ils changent d'avis.</p>
+<label class="b">Vos ingrédients, ou rien du tout<input id="q" autocomplete="off" enterkeyhint="go" placeholder="agneau, citron ou blanquette de veau"></label>
+<div class="rang" role="radiogroup" aria-label="Audace"><label class="puce"><input type="radio" name="aud" id="aud0" value="0"><span>Sage</span></label><label class="puce"><input type="radio" name="aud" id="aud1" value="1" checked><span>Juste</span></label><label class="puce"><input type="radio" name="aud" id="aud2" value="2"><span>Audacieux</span></label></div>
+<label class="puce"><input type="checkbox" id="exi"><span>Seulement 90 % et plus</span></label>
+<label class="b">Ou revisiter un classique<select id="cla"><option value="">Choisir un plat</option></select></label>
+<details id="reg"><summary>Régimes, saison, un seul cerveau</summary><div class="pile"><div class="rang" id="regimes"></div>
+<label class="b">Saison<select id="sai"><option value="0">Celle d'aujourd'hui</option><option value="1">Printemps</option><option value="2">Été</option><option value="3">Automne</option><option value="4">Hiver</option></select></label>
+<label class="b">Qui parle ?<select id="qui"><option value="">Les vingt ensemble</option></select></label></div></details>
+<div class="rang"><button class="fort">Réfléchir</button><button type="button" id="enc">Autre idée</button></div>
+<p id="dit" role="status"></p></form>
+</div></div></header>
+<main class="band"><div class="in">
+<section id="v-creer"><div id="plats"></div></section>
+<section id="v-cerveaux" class="pile" hidden><h2>Vingt cuisines, vingt caractères</h2><p>Chaque cerveau est un personnage inventé, avec sa manière de penser un plat. Leurs exigences bougent avec vos dégustations.</p><div class="gr" id="lc"></div></section>
+<section id="v-savoir" class="pile" hidden><h2>Les bases que tous partagent</h2><label class="b">Chercher une base ou un ingrédient<input id="cherche" autocomplete="off" placeholder="béchamel, safran, braiser"></label><div class="gr" id="ls"></div></section>
+<section id="v-memoire" class="pile" hidden></section>
+</div></main>
+<footer class="band doux" style="padding-top:0"><div class="in pile"><p>Le pourcentage compare chaque plat aux autres idées imaginées pour la même demande, selon le vote des vingt cerveaux et vos notes passées. Ce n'est pas une note de goût.</p><p>Gratuit, sans compte, sans publicité. Vos goûts restent dans ce navigateur.</p><p>Chaque plat est une hypothèse tant que vous ne l'avez pas goûté. Vérifiez toujours les étiquettes : les allergènes affichés sont une aide, pas une garantie.</p></div></footer>
+<script src="data.js"></script><script src="cuisson.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
